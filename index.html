@@ -3,202 +3,240 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f2321">
+<meta name="theme-color" content="#3D5A8C">
+<meta name="color-scheme" content="light only">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Yard Mate">
-<title>Yard Mate settings</title>
+<title>YardMate</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+
 :root{
-  --bg:#eef0ec; --surface:#ffffff; --ink:#1f2321; --muted:#5b635d; --line:#cdd2cc; --blue:#2d4e91; --blue-ink:#ffffff;
-  --bar:#1f2321; --bar-ink:#f3f4f1; --soft:#e3e7e2;
-  --good:#2f6239; --fair:#d9b62a; --poor:#b2372d;
-  --e-w:#ecebe4; --e-k:#232220; --e-b:#2d4e91;
-  color-scheme:light;
+  --bg:#F2F2F7; --surface:#FFFFFF; --sunk:#E9E9EE; --fill:#767680; --ink:#16161A; --muted:#55555C; --line:#D5D5DA;
+  --navy:#2B4170; --card:0 1px 2px rgba(20,30,60,.06),0 6px 16px rgba(20,30,60,.05);
+  --moss:#3D5A8C; --moss-ink:#FFFFFF; --good:#3D6A47; --rug:#2D4E91; --hay:#C9952E; --clay:#B0402F; --brand:#3D5A8C; --stitch:#B9C1BB;
+  --bar:rgba(242,242,247,.82);
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light only;
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#15181a; --surface:#1f2326; --ink:#e7ebe7; --muted:#9aa39c; --line:#353b3e; --blue:#7f9be0; --blue-ink:#10131a;
-    --bar:#0f1112; --bar-ink:#e7ebe7; --soft:#2a2f32;
-    color-scheme:dark;
-  }
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.4;
-  padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
-button,input{font:inherit;color:inherit}
-.slab{font-family:"Zilla Slab",Georgia,serif;font-weight:700}
-.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.35;-webkit-text-size-adjust:100%;font-feature-settings:'tnum' 1,'cv11' 1;letter-spacing:-.01em}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--moss);outline-offset:2px;border-radius:8px}
+.app{max-width:560px;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 150px)}
 
-/* Header */
-header{position:sticky;top:0;z-index:20;background:var(--bar);color:var(--bar-ink);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;display:flex;align-items:center;gap:10px}
-header h1{margin:0;font-size:22px;flex:1}
-header h1 small{font-family:"Atkinson Hyperlegible",sans-serif;font-weight:400;font-size:14px;opacity:.8;margin-left:6px}
-.iconbtn{background:none;border:1px solid rgba(255,255,255,.35);color:var(--bar-ink);border-radius:999px;padding:6px 12px;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px}
-.iconbtn:focus-visible{outline:3px solid var(--bar-ink);outline-offset:2px}
+/* Top bar: logo centred, translucent like iOS */
+.navbar{position:sticky;top:0;z-index:15;margin:0 -16px;padding:calc(env(safe-area-inset-top,0px) + 6px) 16px 6px;height:calc(env(safe-area-inset-top,0px) + 56px);
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--moss);color:#fff}
+.navbar.sky{background:var(--sky1)}
+.navbar .logo{grid-column:2;display:block}
+.sync{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:600;padding:6px 10px 6px 8px;letter-spacing:0;white-space:nowrap}
+.sync i{width:9px;height:9px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.sync.ok{--dot:#4CD07A}.sync.pending{--dot:#F5B83D}.sync.off{--dot:#FF6B5E}
+.back{grid-column:1;justify-self:start;display:inline-flex;align-items:center;gap:3px;border:0;background:none;color:#fff;font-size:17px;font-weight:500;padding:6px 0}
+.large{font-weight:700;font-size:34px;line-height:1.1;letter-spacing:-.025em;margin:14px 0 2px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 18px;font-weight:500}
+.page .large{margin-top:10px}
+.lede{color:var(--muted);font-size:15px;margin:0 0 18px;max-width:46ch}
 
-main{max-width:640px;margin:0 auto;padding:0 16px}
-
-/* Today preview: the one bold element */
-.today{margin:14px 0 6px;background:var(--e-w);color:var(--e-k);border:2px solid var(--e-k);border-radius:10px;overflow:hidden}
-.today .th{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--e-k);color:var(--e-w);padding:6px 12px;font-size:15px}
-.today .th span:last-child{font-size:13px;opacity:.85}
-.trow{display:grid;grid-template-columns:44px 1fr 74px 74px;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #c9c7bd}
-.trow:first-of-type{border-top:0}
-.trow img,.trow .ph{width:44px;height:58px;border-radius:5px;object-fit:cover;border:1.5px solid var(--e-k);background:repeating-linear-gradient(45deg,#d6d4ca 0 4px,var(--e-w) 4px 8px)}
-.trow .nm{font-size:20px;line-height:1}
-.trow .sub{font-size:12px;color:#4a4842}
-.rugcell{display:flex;flex-direction:column;align-items:center;gap:1px}
-.rugcell svg{width:50px;height:29px}
-.rugcell b{font-size:19px;line-height:1}
-.rugcell i{font-style:normal;font-size:10.5px;color:#4a4842}
-.ride{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:2px solid var(--e-k)}
-.ride .pill{border-radius:999px;padding:3px 12px;font-size:15px;color:#fff}
-.ride .pill.good{background:var(--good)} .ride .pill.fair{background:var(--fair);color:#232220} .ride .pill.poor{background:var(--poor)}
-.ride .t{font-size:21px;white-space:nowrap}
-.ride .why{font-size:12.5px;color:#4a4842;margin-left:auto;text-align:right}
-.today .empty{padding:14px 12px;font-size:14px}
-
-/* Sections */
-h2{font-family:"Zilla Slab",Georgia,serif;font-size:21px;margin:22px 0 4px}
-.lede{color:var(--muted);font-size:14.5px;margin:0 0 10px;max-width:60ch}
-.group{background:var(--surface);border:1px solid var(--line);border-radius:10px}
-.row{padding:12px 14px;border-top:1px solid var(--line)}
-.row:first-child{border-top:0}
-.row .lab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700}
-.row .lab output{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:22px;color:var(--blue)}
-.row .hint{color:var(--muted);font-size:13.5px;margin-top:2px}
-.row.inline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-
-input[type=range]{width:100%;margin:10px 0 2px;accent-color:var(--blue);height:28px}
-input[type=text],input[type=password],input[type=url],input[type=date]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px}
-input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
-
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
-.seg button{border:0;background:none;padding:8px 13px;font-size:14px;cursor:pointer}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed="true"]{background:var(--blue);color:var(--blue-ink);font-weight:700}
-.seg button:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* Sky header (Today) */
+.hero{margin:0 -16px 0;padding:6px 20px 52px;background:linear-gradient(180deg,var(--sky1),var(--sky2));color:#fff}
+.hero .large{color:#fff;margin-top:6px}
+.hero .sub{color:rgba(255,255,255,.85);margin:0}
+.hero .now{display:flex;align-items:flex-end;gap:14px;margin-top:16px}
+.hero .temp{font-size:58px;font-weight:300;line-height:.9;letter-spacing:-.04em}
+.hero .cond{font-size:17px;font-weight:600;line-height:1.25}
+.hero .cond span{display:block;font-weight:400;color:rgba(255,255,255,.85);font-size:15px}
+/* Ride */
+.ride{position:relative;z-index:2;display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--surface);border-radius:14px;margin:-34px 0 22px;box-shadow:0 2px 4px rgba(20,30,60,.08),0 12px 28px rgba(20,30,60,.14);border-left:6px solid var(--rc)}
+.ride.good{--rc:#3D6A47;background:linear-gradient(90deg,#E6F1E9,#fff 70%)}.ride.fair{--rc:#C9952E;background:linear-gradient(90deg,#FAF0D9,#fff 70%)}.ride.poor{--rc:#B0402F;background:linear-gradient(90deg,#F8E4E0,#fff 70%)}
+.ride svg g{fill:var(--rc)}
+.ride .t{font-size:20px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.ride .why{color:var(--muted);font-size:15px}
+.rate{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:2px;letter-spacing:0}
+.rate.good{background:var(--good);color:#fff}.rate.fair{background:var(--hay);color:#1C1C1E}.rate.poor{background:var(--clay);color:#fff}
+.noweather{position:relative;z-index:2;background:var(--surface);border-radius:14px;padding:16px;margin:-34px 0 22px;box-shadow:0 2px 4px rgba(20,30,60,.08),0 12px 28px rgba(20,30,60,.14)}
+.noweather b{display:block;font-size:17px;margin-bottom:4px}
+.noweather p{margin:0 0 12px;color:var(--muted);font-size:15px}
 
 /* Horses */
-.horse{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:14px}
-.horse+.horse{border-top:1px solid var(--line)}
-.photo{position:relative;width:92px;height:150px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:repeating-linear-gradient(45deg,var(--soft) 0 6px,var(--surface) 6px 12px);display:flex;align-items:flex-end}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.photo label{position:relative;width:100%;text-align:center;background:rgba(31,35,33,.78);color:#fff;font-size:13px;padding:6px 0;cursor:pointer}
-.photo input{position:absolute;opacity:0;width:1px;height:1px}
-.photo:focus-within{outline:3px solid var(--blue);outline-offset:2px}
-.fields>*+*{margin-top:12px}
-.fields .lbl{font-size:13.5px;font-weight:700;display:block}
+.horse{margin-bottom:24px;background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:var(--card)}
+.photo{position:relative;aspect-ratio:4/3;background:var(--sunk)}
+.photo.nopic{aspect-ratio:3/2}
+.photo:not(.nopic)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5));pointer-events:none}
+.photo h2{z-index:1}
+.adjust{position:absolute;z-index:2;top:12px;right:12px;border:0;border-radius:999px;padding:7px 14px;font-size:15px;font-weight:600;color:#fff;background:rgba(20,24,34,.35);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.nophoto{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:rgba(255,255,255,.9);font-size:14px;font-weight:500;padding-bottom:40px;background:linear-gradient(160deg,#6F8CC0,#3D5A8C)}
+.photo h2{position:absolute;left:16px;bottom:12px;margin:0;font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.photo .nophoto + h2{text-shadow:none}
+.tags{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:10px 10px 0}
+.tag{position:relative;background:var(--tint,#EEF3FB);border-radius:10px;padding:11px 11px 10px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;min-width:0;color:var(--ink)}
+.tag::after{content:"";position:absolute;inset:4px;border:1.5px dashed rgba(255,255,255,.95);border-radius:7px;pointer-events:none}
+.tag .rugpic svg{width:52px;height:30px;display:block}
+.tag .w{font-weight:800;font-size:26px;letter-spacing:-.03em;line-height:1.05;color:var(--navy)}
+.tag .n{font-size:13px;font-weight:500;color:#3F4A63;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag .when{font-size:13px;font-weight:500;color:#3F4A63;display:flex;align-items:center;gap:5px;margin-bottom:2px}
+.tag .when svg{flex:none}
+.about{padding:9px 16px 12px;color:var(--muted);font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link{background:none;border:0;padding:8px 0;color:var(--moss);font-weight:600;font-size:17px}
 
-/* Rug chart */
-.chart{padding:6px 14px 12px}
-.crow{display:grid;grid-template-columns:52px 64px 1fr;align-items:center;gap:10px;padding:5px 0;border-top:1px dashed var(--line)}
-.crow:first-child{border-top:0}
-.crow svg{width:52px;height:30px}
-.crow .w{font-size:20px}
-.crow .r{font-size:14px;color:var(--muted)}
-.crow .r b{color:var(--ink);font-weight:700}
-.crow.off{opacity:.38}
+/* Segmented control (iOS) */
+.switch,.seg{display:flex;background:var(--sunk);border-radius:9px;padding:2px;gap:0}
+.switch{margin-bottom:16px}
+.switch button,.seg button{flex:1;border:0;background:none;border-radius:7px;padding:7px 8px;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.switch button[aria-pressed="true"],.seg button[aria-pressed="true"]{background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
+.switch small{font-weight:400;color:var(--muted);margin-left:4px}
+.seg{margin-top:10px}
 
-/* Reminders */
-.rem{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line)}
-.rem:first-child{border-top:0}
-.tick{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.tick[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
-.rem input[type=text]{margin:0;background:none;border-color:transparent;padding:6px 8px}
-.rem input[type=text]:focus{border-color:var(--line);background:var(--bg)}
-.rem.done input[type=text]{text-decoration:line-through;color:var(--muted)}
-.rem .due{font-size:12.5px;color:var(--muted);padding:0 8px}
-.del{background:none;border:0;color:var(--muted);cursor:pointer;padding:6px;font-size:14px}
-.addrow{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px;border-top:1px solid var(--line)}
-.addrow input{margin:0}
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700}
-.btn.primary{background:var(--blue);color:var(--blue-ink);border-color:var(--blue)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
+/* Chips for multi-choice */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{border:0;background:var(--sunk);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:500}
+.chips button[aria-pressed="true"]{background:var(--moss);color:#fff}
 
-/* Action bar and tabs */
-.actions{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:15;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px}
-.actions .msg{flex:1;font-size:13.5px;color:var(--muted);line-height:1.3;min-width:0}
-.actions .msg b{color:var(--ink)}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:16;background:var(--bar);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav.tabs button{background:none;border:0;color:var(--bar-ink);opacity:.62;padding:8px 0 9px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px;cursor:pointer}
-nav.tabs button[aria-current="page"]{opacity:1;font-weight:700;box-shadow:inset 0 3px 0 var(--bar-ink)}
-nav.tabs button:focus-visible{outline:3px solid var(--bar-ink);outline-offset:-4px}
+/* iOS switch */
+.toggle{position:relative;flex:none;width:51px;height:31px;border-radius:999px;border:0;background:#E9E9EA;transition:background .2s;padding:0}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 3px 1px rgba(0,0,0,.06);transition:transform .2s}
+.toggle[aria-checked="true"]{background:var(--moss)}
+.toggle[aria-checked="true"]::after{transform:translateX(20px)}
 
-/* Connection sheet */
-dialog{border:0;border-radius:14px;padding:0;max-width:520px;width:calc(100% - 24px);background:var(--surface);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.45)}
-.sheet{padding:18px 18px 16px}
-.sheet h3{margin:0 0 4px;font-family:"Zilla Slab",Georgia,serif;font-size:21px}
-.sheet .row{padding:12px 0}
-.sheet .foot{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
-.banner{margin:12px 0 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);font-size:14px}
-.banner .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-[hidden]{display:none!important}
+/* Grouped lists (iOS inset grouped) */
+.sect{font-size:13px;font-weight:500;color:var(--muted);margin:24px 16px 7px;letter-spacing:0}
+.rows,.group{background:var(--surface);border-radius:14px;overflow:hidden;box-shadow:var(--card)}
+.srow{position:relative;display:grid;grid-template-columns:29px 1fr auto 12px;gap:12px;align-items:center;width:100%;min-height:48px;border:0;background:none;text-align:left;padding:10px 16px}
+.srow+.srow::before,.cell+.cell::before,.item+.item::before{content:"";position:absolute;top:0;right:0;left:57px;border-top:.5px solid var(--line)}
+.cell+.cell::before{left:16px}.cell+.srow::before{content:"";position:absolute;top:0;right:0;left:57px;border-top:.5px solid var(--line)}.item+.item::before{left:58px}
+.srow .ic{width:29px;height:29px;border-radius:7px;background:var(--tile,var(--moss));color:#fff;display:grid;place-items:center}
+.srow .v{color:var(--muted);font-size:16px;text-align:right}
+.srow .chev{color:#C4C4C7}
+.cell{position:relative;padding:12px 16px}
+.cell.inline{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.cell .lab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cell output{font-size:17px;font-weight:600;color:var(--moss)}
+.cell .hint{color:var(--muted);font-size:13px;margin-top:4px}
+input[type=range]{width:100%;margin:10px 0 2px;accent-color:var(--moss);height:28px}
+.bands{display:grid;gap:2px;margin-top:6px}
+.band{display:grid;grid-template-columns:54px 64px 1fr;gap:10px;align-items:center;font-size:15px;padding:3px 0}
+.band svg{width:54px;height:30px}
+.band b{font-size:16px;font-weight:700}
+
+/* Lists */
+.add{display:flex;gap:8px;margin-bottom:16px}
+.add input{flex:1;min-width:0;border:0;background:var(--surface);border-radius:12px;padding:12px 14px;box-shadow:var(--card)}
+.add input::placeholder{color:#A1A1A6}
+.add input:focus{outline:2px solid var(--moss)}
+.cell .add input{background:var(--bg);box-shadow:none}
+.btn{border:0;background:var(--moss);color:#fff;font-weight:600;border-radius:12px;padding:12px 18px}
+.btn.quiet{background:var(--surface);color:var(--moss)}
+.items{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:14px;overflow:hidden;box-shadow:var(--card)}
+.item{position:relative;display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:11px 12px 11px 16px;min-height:48px}
+.tick{width:24px;height:24px;border-radius:50%;border:1.5px solid #C4C4C7;background:none;display:grid;place-items:center;padding:0}
+.item.done .tick{background:var(--moss);border-color:var(--moss);color:#fff}
+.item.done .text{color:var(--muted);text-decoration:line-through;text-decoration-color:#C4C4C7}
+.item .due{display:block;font-size:13px;color:var(--muted)}
+.del{border:0;background:none;color:#C4C4C7;font-size:22px;line-height:1;padding:4px 6px}
+.empty{color:var(--muted);padding:18px 4px}
+.foot{display:flex;justify-content:flex-end;margin-top:14px}
+.ticked{display:flex;justify-content:space-between;align-items:baseline;margin:22px 16px 6px;font-size:13px;font-weight:500;color:var(--muted)}
+.ticked .link{font-size:15px;padding:0}
+.items.faded{box-shadow:none;background:rgba(255,255,255,.6)}
+.places{display:grid;gap:0;margin-top:8px;border-radius:10px;overflow:hidden}
+.places button{position:relative;border:0;background:var(--bg);padding:11px 12px;text-align:left}
+.places button+button::before{content:"";position:absolute;top:0;left:12px;right:0;border-top:.5px solid var(--line)}
+.places small{color:var(--muted)}
+
+/* Sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--bg);border-radius:12px 12px 0 0;padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:31;max-height:90vh;overflow:auto}
+.open .scrim{opacity:1;pointer-events:auto}.open .sheet{transform:none}
+.grab{width:36px;height:5px;border-radius:3px;background:#C4C4C7;margin:0 auto 10px}
+.sheet h3{font-size:28px;font-weight:700;letter-spacing:-.025em;margin:4px 0 2px}
+.sheet .now{color:var(--muted);margin:0 0 16px;font-size:15px}
+.sheet .cell .l{font-size:15px;color:var(--muted)}
+.sheet input[type=text]{width:100%;border:0;background:var(--bg);border-radius:10px;padding:11px 12px;margin-top:6px}
+
+/* Send bar and tab bar */
+.send{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 62px);z-index:20;display:flex;justify-content:center;pointer-events:none}
+.send div{pointer-events:auto;display:flex;align-items:center;gap:12px;background:rgba(28,28,30,.92);color:#fff;border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:15px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.send button{border:0;border-radius:999px;background:#fff;color:var(--moss)!important;color:#fff;font-weight:600;padding:9px 16px}
+.send[hidden]{display:none}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--moss);display:grid;grid-template-columns:repeat(3,1fr);padding:6px 0 calc(env(safe-area-inset-bottom,0px) + 4px)}
+nav.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:500;color:rgba(255,255,255,.6);padding:2px 0 4px;letter-spacing:0}
+nav.tabs button svg [stroke-width]{stroke-width:2}
+nav.tabs button[data-tab="today"] svg [stroke-width]{stroke-width:3.4}
+nav.tabs button[aria-current="page"]{color:#fff;font-weight:700}
+nav.tabs button[aria-current="page"] svg [stroke-width]{stroke-width:2.6}
+nav.tabs button[aria-current="page"][data-tab="today"] svg [stroke-width]{stroke-width:4.2}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 66px);transform:translate(-50%,-160%);background:rgba(28,28,30,.92);color:#fff;padding:10px 16px;border-radius:14px;font-size:15px;transition:transform .3s,opacity .3s,visibility .3s;opacity:0;visibility:hidden;z-index:40;max-width:90vw}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+button,.srow,.item{transition:transform .12s ease,background-color .12s ease,opacity .12s ease}
+.btn:active,.send button:active,.adjust:active,.sync:active{transform:scale(.96)}
+.srow:active,.places button:active{background:#E5E5EA}
+nav.tabs button:active,.link:active,.back:active{opacity:.6}
+.tick:active,.del:active{transform:scale(.9)}
+/* Tour */
+.tour{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .25s}
+.tour.on{opacity:1;pointer-events:auto}
+.tour .skip{position:absolute;z-index:4;top:calc(env(safe-area-inset-top,0px) + 12px);right:16px;border:0;border-radius:999px;background:rgba(20,24,34,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:15px;font-weight:600;padding:7px 14px}
+.slides{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;min-height:0}
+.slide .art{flex:none;aspect-ratio:1/1;max-height:56vh;width:100%;position:relative;overflow:hidden;background:#E9E6DD;margin-top:env(safe-area-inset-top,0px)}
+/* the strip behind the clock and Dynamic Island: blue, so the white status text stays readable */
+.tour::before{content:"";position:absolute;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#3D5A8C;z-index:2}
+.slide .art img.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.chapter{position:absolute;z-index:3;top:12px;left:16px;border-radius:999px;background:rgba(20,24,34,.5);color:#fff;font-size:14px;font-weight:600;padding:7px 13px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.slide .art::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:var(--bg);border-radius:28px 28px 0 0}
+.slide .copy{flex:1;padding:6px 28px 0;max-width:520px;margin:0 auto;width:100%}
+.slide h2{font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:4px 0 10px}
+.slide p{font-size:17px;line-height:1.45;color:#3A3A40;margin:0 0 10px}
+.tour .foot2{padding:12px 28px calc(env(safe-area-inset-bottom,0px) + 22px);display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:560px;margin:0 auto;width:100%}
+.dots{display:flex;gap:7px}
+.dots i{width:7px;height:7px;border-radius:999px;background:#C7C7CC;transition:width .2s,background .2s}
+.dots i.on{width:20px;background:var(--moss)}
+.tour .prev{border:0;background:none;color:var(--moss);font-weight:600;font-size:17px;padding:14px 4px;min-width:64px;text-align:left}
+.tour .next{border:0;border-radius:14px;background:var(--moss);color:#fff;font-weight:600;font-size:17px;padding:14px 24px;min-width:120px}
+.btnlist{display:grid;gap:7px;margin:4px 0 0;padding:0;list-style:none}
+.btnlist li{display:grid;grid-template-columns:78px 1fr;gap:8px;font-size:15.5px;line-height:1.35;color:#3A3A40}
+.btnlist b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Real-app additions */
+.banner{background:#FFF4DB;border-radius:14px;padding:14px 16px;margin:14px 0 4px;box-shadow:var(--card);font-size:15px}
+.banner .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.banner .btn{padding:9px 14px;font-size:15px}
+.item input.text{border:0;background:none;padding:2px 0;width:100%;font:inherit;color:inherit}
+.item input.text:focus{outline:none;border-bottom:1.5px solid var(--moss)}
+.item.done input.text{color:var(--muted);text-decoration:line-through;text-decoration-color:#C4C4C7}
+.duerow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-6px 4px 16px;font-size:15px;color:var(--muted)}
+.duerow input{border:0;background:var(--surface);border-radius:10px;padding:8px 10px;font:inherit;color:var(--ink);box-shadow:var(--card)}
+.field-in{width:100%;border:0;background:var(--bg);border-radius:10px;padding:11px 12px;margin-top:6px;font:inherit}
+.field-in:focus{outline:2px solid var(--moss)}
+.cell .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+.status{font-size:14px;color:var(--muted);margin:8px 16px 0}
+.photo.narrow img.bgblur{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) saturate(1.1);opacity:.85}
+.photo.narrow img.fg{position:absolute;inset:0;margin:auto;height:100%;width:auto;object-fit:contain}
+.toast.err{background:#9E2F22}
+
 </style>
 </head>
 <body>
-<header>
-  <svg width="26" height="24" viewBox="0 0 28 26" aria-hidden="true"><path d="M3 25C3 15 8 7 15 5L17 1L19.5 5.5C23.5 7.5 26.5 11.5 26.5 15.5C26.5 18 24 19 22 17.5L18 15C17 19 16.5 22 17 25" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="9.5" r="1.2" fill="currentColor"/></svg>
-  <h1 class="slab">Yard Mate <small id="whoLabel"></small></h1>
-  <button class="iconbtn" id="openConn" type="button"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.4" fill="currentColor" id="connDot"/></svg><span id="connLabel">Connection</span></button>
-</header>
-
-<main>
-  <div id="conflict" class="banner" hidden></div>
-  <section class="today" id="today" aria-live="polite"></section>
-  <div id="view"></div>
-</main>
-
-<div class="actions">
-  <div class="msg" id="msg">No changes</div>
-  <button class="btn primary" id="saveBtn" type="button">Save changes</button>
-</div>
-
+<div class="app" id="app"></div>
+<div class="send" id="send" hidden><div></div></div>
 <nav class="tabs" aria-label="Sections">
-  <button type="button" data-tab="horses"><svg width="22" height="20" viewBox="0 0 28 26" aria-hidden="true"><path d="M3 25C3 15 8 7 15 5L17 1L19.5 5.5C23.5 7.5 26.5 11.5 26.5 15.5C26.5 18 24 19 22 17.5L18 15C17 19 16.5 22 17 25" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Horses</button>
-  <button type="button" data-tab="rugs"><svg width="26" height="20" viewBox="20 12 70 44" aria-hidden="true"><path d="M26 24C28 18 34 16 42 17L74 17C82 17 86 22 86 30L86 47C86 51 83 53 79 52L30 52C26 52 22 49 22 45L22 33C22 29 24 26 26 24Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>Rugs</button>
-  <button type="button" data-tab="riding"><svg width="26" height="20" viewBox="8 -20 92 80" aria-hidden="true"><g fill="currentColor"><path d="M20 28C19 21 29 19 40 21L62 21C66 17 70 9 76 5L81 3L83 0L85 4L94 11C97 14 96 19 91 18L83 15C79 20 77 26 75 31C75 36 73 40 71 42L71 58L67 58L66 45L61 44L61 58L57 58L56 44L35 44L34 58L30 58L29 45L25 44L23 58L19 58L19 45C16 40 16 34 20 28Z"/><circle cx="50" cy="-14" r="4.5"/><path d="M47 -9C44 -3 44 4 46 10L42 22L47 23L51 12L55 18L58 16L52 5L53 -6Z"/></g></svg>Riding</button>
-  <button type="button" data-tab="reminders"><svg width="18" height="20" viewBox="0 0 15 18" aria-hidden="true"><rect x="1.5" y="3" width="12" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 10.5l2.2 2.2 4-4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Reminders</button>
-  <button type="button" data-tab="shopping"><svg width="22" height="20" viewBox="0 0 24 22" aria-hidden="true"><path d="M2 3h3l2.5 11h11L21 6H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="9" cy="18.5" r="1.6" fill="currentColor"/><circle cx="17" cy="18.5" r="1.6" fill="currentColor"/></svg>Shopping</button>
+  <button type="button" data-tab="today"><svg width="26" height="26" viewBox="2 2 36 38" aria-hidden="true"><path d="M8.5 31C8.5 21 12.8 13.5 19.5 11L22 5.5l3.2 5.4c5 2.5 8.3 6.7 8.3 11 0 2.9-3 4.1-5.3 2.5l-4-2.8c-.8 3.4-.9 6.2-.5 9.4" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.3" cy="15.6" r="1.7" fill="currentColor"/><rect x="5" y="35" width="30" height="3.4" rx="1.7" fill="currentColor"/></svg>Today</button>
+  <button type="button" data-tab="lists"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="3.5" cy="6" r="1.6" fill="currentColor"/><circle cx="3.5" cy="12" r="1.6" fill="currentColor"/><circle cx="3.5" cy="18" r="1.6" fill="currentColor"/></svg>Lists</button>
+  <button type="button" data-tab="settings"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Settings</button>
 </nav>
-
-<dialog id="connDlg" aria-labelledby="connTitle">
-  <form method="dialog" class="sheet" id="connForm">
-    <h3 id="connTitle">Connection</h3>
-    <p class="lede" style="margin:0">Connect this phone to the Yard Mate repository on GitHub so saved changes reach the frame. Until then, changes stay on this phone.</p>
-    <div class="row inline"><span class="slab" style="font-size:16px">Who uses this phone</span>
-      <div class="seg" id="whoSeg"><button type="button" data-who="Dave">Dave</button><button type="button" data-who="Aruna">Aruna</button></div></div>
-    <div class="row"><label for="ghOwner" style="font-weight:700">GitHub account name</label>
-      <input type="text" id="ghOwner" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. davepettigrew"></div>
-    <div class="row"><label for="ghRepo" style="font-weight:700">Repository</label>
-      <input type="text" id="ghRepo" autocomplete="off" autocapitalize="none" spellcheck="false" value="yardmate"></div>
-    <div class="row"><label for="ghToken" style="font-weight:700">Access token</label>
-      <input type="password" id="ghToken" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
-      <div class="hint">Stored on this phone only.</div></div>
-    <p class="lede" id="connStatus" style="margin:6px 0 0"></p>
-    <div class="foot"><button type="button" class="btn" id="disconnectBtn">Disconnect</button><button type="button" class="btn primary" id="connectBtn">Connect</button></div>
-
-    <h3 style="margin-top:22px;font-size:18px">Set up another phone</h3>
-    <p class="lede" style="margin:0">Makes a link that sets up the app in one tap. It contains the token you enter here, so send it privately and delete the message afterwards.</p>
-    <div class="row inline"><span style="font-weight:700">For</span><div class="seg" id="linkWhoSeg"><button type="button" data-who="Dave">Dave</button><button type="button" data-who="Aruna" aria-pressed="true">Aruna</button></div></div>
-    <div class="row"><label for="linkToken" style="font-weight:700">Their access token</label>
-      <input type="password" id="linkToken" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></div>
-    <div class="foot" style="margin-top:4px"><button type="button" class="btn" id="makeLinkBtn">Share setup link</button></div>
-
-    <h3 style="margin-top:22px;font-size:18px">Settings file</h3>
-    <p class="lede" style="margin:0">For testing designs in the screen file on a computer.</p>
-    <div class="foot" style="justify-content:flex-start;margin-top:8px"><button type="button" class="btn" id="exportBtn">Download</button>
-      <label class="btn" style="display:inline-block">Load file<input type="file" id="importFile" accept="application/json,.json" style="position:absolute;opacity:0;width:1px;height:1px"></label></div>
-    <div class="foot"><button class="btn" value="close">Close</button></div>
-  </form>
-</dialog>
+<div id="sheetWrap"><div class="scrim" id="scrim"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="tour" id="tour" role="dialog" aria-modal="true" aria-label="Welcome tour"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <pattern id="d-b25" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#ecebe4"/><rect width="2" height="2" fill="#2d4e91"/></pattern>
@@ -209,10 +247,15 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </defs></svg>
 
 <script>
+/* =====================================================================
+   YardMate app. Edits settings/settings.json in the private yardmate
+   repository on GitHub; the frame's screen is rendered from that file.
+   ===================================================================== */
+
 /* ---------- Settings model ---------- */
 const DEFAULTS={
   version:1,
-  location:{name:'Not connected',lat:52.2,lon:-0.12},
+  location:{name:'Alconbury',lat:52.3717,lon:-0.2614},
   horses:[
     {id:'horse1',name:'Horse 1',breed:'',clipped:false,coat:'winter',cold:'normal',photo:null},
     {id:'horse2',name:'Horse 2',breed:'',clipped:false,coat:'winter',cold:'normal',photo:null}
@@ -221,51 +264,62 @@ const DEFAULTS={
   ride:{rainGood:30,rainPoor:55,gustGood:22,gustPoor:32,feelsGood:3,minHours:1},
   reminders:[],
   shopping:[],
+  wildlife:{place:'Hemingford Grey',lat:52.3226,lon:-0.1012,radiusKm:5,groups:[],researchOnly:false},
   updatedBy:'',updatedAt:''
 };
+const ALCONBURY={name:'Alconbury',lat:52.3717,lon:-0.2614};
 const RUGS=[
   {w:'No rug',n:'No rug',f:'#ecebe4'},{w:'0g',n:'Rain sheet',f:'#ecebe4'},{w:'50g',n:'Light',f:'url(#d-b25)'},
   {w:'100g',n:'Light–med',f:'url(#d-b50)'},{w:'150g',n:'Medium',f:'url(#d-b75)'},{w:'200g',n:'Med–heavy',f:'#2d4e91'},
   {w:'250g',n:'Heavy',f:'url(#d-bk25)'},{w:'300g',n:'Extra heavy',f:'url(#d-bk50)'},{w:'400g',n:'Very heavy',f:'#232220'}];
+const TINT=['#F4F7FC','#EEF3FB','#E6EEFA','#DCE6F7','#D1DEF4','#C6D5F0','#BACCEC','#AFC3E8','#A3B9E3'];
+const GROUPS=[['Aves','Birds'],['Mammalia','Mammals'],['Insecta','Insects'],['Plantae','Plants'],['Fungi','Fungi'],['Amphibia','Amphibians'],['Reptilia','Reptiles']];
 
 const clone=o=>JSON.parse(JSON.stringify(o));
 const store={
   get(k){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } },
   set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
 };
+const withDefaults=j=>{ const s=Object.assign(clone(DEFAULTS),j||{}); s.wildlife=Object.assign(clone(DEFAULTS.wildlife),s.wildlife||{}); s.shopping=s.shopping||[]; s.reminders=s.reminders||[]; return s; };
 const S={
-  settings: store.get('yardmate-settings-draft') || clone(DEFAULTS),
-  savedJSON: null,
-  remoteVersion: null,
+  settings: withDefaults(store.get('yardmate-settings-draft')),
+  savedJSON:null, sha:null, photoSaved:{},
   conn: store.get('yardmate-connection') || {owner:'',repo:'yardmate',token:'',who:''},
-  sha:null, photoSaved:{},
-  tab:'horses',
-  forecast:null, forecastErr:null
+  tab:'today', listTab:'shopping', page:null, sheet:null,
+  forecast:null, forecastErr:null, loading:false, fetchedAt:null,
+  placeResults:'', placeFor:null, conflict:null, sending:false, status:'', linkWho:'Aruna'
 };
-S.savedJSON = store.get('yardmate-settings-saved') ? JSON.stringify(store.get('yardmate-settings-saved')) : JSON.stringify(S.settings);
+S.savedJSON = store.get('yardmate-settings-saved') ? JSON.stringify(withDefaults(store.get('yardmate-settings-saved'))) : JSON.stringify(S.settings);
 const dirty=()=>JSON.stringify(S.settings)!==S.savedJSON;
 const connected=()=>!!(S.conn.owner&&S.conn.repo&&S.conn.token);
-
+const keepDraft=()=>store.set('yardmate-settings-draft',S.settings);
 function getPath(p){ return p.split('.').reduce((o,k)=>o[k],S.settings); }
-function setPath(p,v){ const ks=p.split('.'); const last=ks.pop(); const o=ks.reduce((o,k)=>o[k],S.settings); o[last]=v; store.set('yardmate-settings-draft',S.settings); }
+function setPath(p,v){ const ks=p.split('.'), last=ks.pop(); ks.reduce((o,k)=>o[k],S.settings)[last]=v; keepDraft(); }
 
-/* ---------- Forecast and the same rules the frame uses ---------- */
+/* ---------- Helpers ---------- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const londonKey=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const londonHour=d=>+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Europe/London'}).format(d);
+const londonMin=d=>{ const [h,m]=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Europe/London'}).format(d).split(':').map(Number); return h*60+m; };
 const addDays=(k,n)=>{ const [y,m,d]=k.split('-').map(Number); return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10); };
 const toMin=iso=>{ const [h,m]=iso.slice(11,16).split(':').map(Number); return h*60+m; };
 const fmt=n=>(n<0?'−':'')+Math.abs(Math.round(n));
+const fmtWhen=iso=>{ const d=new Date(iso); return isNaN(d)?iso:new Intl.DateTimeFormat('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'}).format(d); };
+function toast(msg,err){ const t=document.getElementById('toast'); t.innerHTML=msg; t.classList.toggle('err',!!err); t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),err?6000:3200); }
+
+/* ---------- Forecast, and the same rug and ride rules as the frame ---------- */
 async function loadForecast(){
-  const L=S.settings.location;
-  const url=`https://api.open-meteo.com/v1/forecast?latitude=${L.lat}&longitude=${L.lon}&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_gusts_10m&daily=sunrise,sunset,precipitation_sum&wind_speed_unit=mph&timezone=Europe%2FLondon&past_days=3&forecast_days=2`;
+  const L=S.settings.location; S.loading=true; S.forecastErr=null; if(S.tab==='today') render();
   try{
-    const r=await fetch(url); if(!r.ok) throw new Error('HTTP '+r.status);
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${L.lat}&longitude=${L.lon}&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m&daily=sunrise,sunset,precipitation_sum&wind_speed_unit=mph&timezone=Europe%2FLondon&past_days=3&forecast_days=2`);
+    if(!r.ok) throw new Error('the weather service replied with an error ('+r.status+')');
     const j=await r.json(), H=j.hourly;
-    S.forecast={hours:H.time.map((t,i)=>({t,h:+t.slice(11,13),temp:H.temperature_2m[i],feels:H.apparent_temperature[i],pop:H.precipitation_probability[i]??0,precip:H.precipitation[i]??0,gust:H.wind_gusts_10m[i],wind:H.wind_speed_10m[i]})),
+    S.forecast={hours:H.time.map((t,i)=>({t,h:+t.slice(11,13),temp:H.temperature_2m[i],feels:H.apparent_temperature[i],pop:H.precipitation_probability[i]??0,precip:H.precipitation[i]??0,gust:H.wind_gusts_10m[i],wind:H.wind_speed_10m[i],code:(H.weather_code||[])[i],cloud:(H.cloud_cover||[])[i]})),
       days:Object.fromEntries(j.daily.time.map((d,i)=>[d,{sunrise:j.daily.sunrise[i],sunset:j.daily.sunset[i],rain:j.daily.precipitation_sum[i]??0}]))};
-    S.forecastErr=null;
-  }catch(e){ S.forecast=null; S.forecastErr=e.message||'network error'; }
-  renderToday();
+    S.fetchedAt=new Date();
+  }catch(e){ S.forecast=null; S.forecastErr=e instanceof TypeError?'this phone couldn’t reach the weather service':(e.message||'unknown error'); }
+  S.loading=false; render();
 }
 function stats(h){ if(!h.length) return null; const v=k=>h.map(x=>x[k]);
   return {tmin:Math.min(...v('temp')),tmax:Math.max(...v('temp')),fmin:Math.min(...v('feels')),rain:v('precip').reduce((a,b)=>a+b,0),pmin:Math.min(...v('pop')),pmax:Math.max(...v('pop')),gust:Math.max(...v('gust')),wind:v('wind').reduce((a,b)=>a+b,0)/h.length}; }
@@ -281,6 +335,14 @@ function rugLevel(s,horse){
   if(wet||gusty) l+=1;
   return Math.max(0,Math.min(8,l));
 }
+function periods(){
+  const F=S.forecast; if(!F) return null;
+  const k=londonKey(new Date()), sun=F.days[k]; if(!sun) return null;
+  const day=F.hours.filter(x=>x.t.startsWith(k)&&x.h*60>=toMin(sun.sunrise)-20&&(x.h+1)*60<=toMin(sun.sunset)+20);
+  const night=F.hours.filter(x=>x.t.startsWith(k)&&x.h>=17).concat(F.hours.filter(x=>x.t.startsWith(addDays(k,1))&&x.h<7));
+  const sd=stats(day), sn=stats(night);
+  return sd&&sn?{day:sd,night:sn,sun}:null;
+}
 function ridePlan(){
   const F=S.forecast; if(!F) return null;
   const k=londonKey(new Date()), sun=F.days[k]; if(!sun) return null;
@@ -290,245 +352,301 @@ function ridePlan(){
     let c='dark'; if(light){ c=(hr.pop<=R.rainGood&&hr.precip<0.3&&hr.gust<R.gustPoor&&hr.feels>=R.feelsGood-5)?'good':(hr.pop<=R.rainPoor&&hr.precip<1&&hr.gust<R.gustPoor+8)?'ok':'poor'; }
     return {hr,c}; });
   const runs=ok=>{ const out=[]; let cur=[]; cls.forEach(x=>{ if(ok(x)) cur.push(x.hr); else { if(cur.length) out.push(cur); cur=[]; } }); if(cur.length) out.push(cur); return out.filter(r=>r.length>=R.minHours).sort((a,b)=>b.length-a.length); };
-  let w=runs(x=>x.c==='good')[0], q='good';
-  if(!w){ w=runs(x=>x.c==='good'||x.c==='ok')[0]; q='ok'; }
-  if(!w) return {overall:'poor',label:'No ride window',why:'Nothing long enough in daylight'};
+  let w=runs(x=>x.c==='good')[0];
+  if(!w) w=runs(x=>x.c==='good'||x.c==='ok')[0];
+  if(!w) return {overall:'poor',label:'No ride window today',why:'Nothing long enough in daylight'};
   const s=stats(w);
   const past=[1,2,3].reduce((a,d)=>a+((F.days[addDays(k,-d)]||{}).rain||0),0)+all.filter(h=>h.h<w[0].h).reduce((a,h)=>a+h.precip,0);
   const r=[s.fmin>=R.feelsGood?'good':s.fmin>=R.feelsGood-5?'fair':'poor', s.pmax<=R.rainGood?'good':s.pmax<=R.rainPoor?'fair':'poor',
            s.gust<R.gustGood?'good':s.gust<R.gustPoor?'fair':'poor', past<3?'good':past<12?'fair':'poor'];
   const overall=r.includes('poor')?'poor':r.filter(x=>x==='fair').length>=3?'fair':'good';
   const end=Math.min((w[w.length-1].h+1)*60,ss), f=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`;
-  return {overall,label:`${f(w[0].h*60)}–${f(end)}`,why:`Rain up to ${s.pmax}%, gusts ${Math.round(s.gust)} mph`};
+  // Explain the rating: whatever made it poor first, then fair, then rain and gusts as before.
+  const mm=Math.round(past), rank={poor:0,fair:1,good:2};
+  const parts=[
+    {r:r[1],o:0,t:`Rain up to ${s.pmax}%`},
+    {r:r[2],o:1,t:`Gusts ${Math.round(s.gust)} mph`},
+    {r:r[0],o:2,t:r[0]==='good'?`Feels like ${fmt(s.fmin)}°`:`Cold, feels like ${fmt(s.fmin)}°`},
+    {r:r[3],o:3,t:r[3]==='poor'?`Ground wet (${mm} mm rain in 3 days)`:r[3]==='fair'?`Ground damp (${mm} mm rain in 3 days)`:'Ground dry'}
+  ].sort((a,b)=>rank[a.r]-rank[b.r]||a.o-b.o).slice(0,2);
+  const why=parts.map((p,i)=>i?p.t.charAt(0).toLowerCase()+p.t.slice(1):p.t).join(', ');
+  return {overall,label:`${f(w[0].h*60)} to ${f(end)}`,why};
+}
+function currentHour(){ if(!S.forecast) return null; const now=new Date(), k=londonKey(now), h=londonHour(now); return S.forecast.hours.find(x=>x.t.startsWith(k)&&x.h===h)||null; }
+function condition(h){ const c=h.code;
+  if(c==null) return h.precip>0.1?'Rain':'Dry';
+  if(c===0) return 'Clear'; if(c<=2) return 'Partly cloudy'; if(c===3) return 'Overcast'; if(c<=48) return 'Fog';
+  if(c<=57) return 'Drizzle'; if(c<=67) return 'Rain'; if(c<=77) return 'Snow'; if(c<=82) return 'Showers'; if(c<=86) return 'Snow showers'; return 'Thunderstorms'; }
+function skyNow(){
+  const h=currentHour(); if(!h) return {c1:'#3D5A8C',c2:'#4F6DA3',hour:null};
+  const sun=S.forecast.days[londonKey(new Date())], m=londonMin(new Date());
+  const night=sun&&(m<toMin(sun.sunrise)||m>toMin(sun.sunset));
+  const grey=(h.code!=null&&h.code>=3)||h.pop>=60||(h.cloud!=null&&h.cloud>=85);
+  if(night) return {c1:'#1D2B4C',c2:'#2E4373',hour:h};
+  if(grey) return {c1:'#55657E',c2:'#7A889E',hour:h};
+  return {c1:'#2F6DB8',c2:'#5B97D6',hour:h};
 }
 
-/* ---------- Drawing helpers ---------- */
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- Pictures ---------- */
+const LOGO=(size=40,line='#FFFFFF',bar='#A9C1EA')=>`<svg class="logo" width="${size}" height="${size}" viewBox="0 0 40 40" role="img" aria-label="YardMate"><path d="M8.5 31C8.5 21 12.8 13.5 19.5 11L22 5.5l3.2 5.4c5 2.5 8.3 6.7 8.3 11 0 2.9-3 4.1-5.3 2.5l-4-2.8c-.8 3.4-.9 6.2-.5 9.4" fill="none" stroke="${line}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26.3" cy="15.6" r="1.9" fill="${line}"/><rect x="5" y="35" width="30" height="4.2" rx="2.1" fill="${bar}"/></svg>`;
 function rugSvg(l){
-  if(l===0) return `<svg viewBox="0 0 52 30" aria-hidden="true"><circle cx="26" cy="15" r="12" fill="none" stroke="#232220" stroke-width="2.4"/><path d="M17 24L35 6" stroke="#232220" stroke-width="2.4"/></svg>`;
+  if(l===0) return `<svg viewBox="0 0 92 53" aria-hidden="true"><circle cx="46" cy="27" r="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M33 40L59 14" stroke="currentColor" stroke-width="3"/></svg>`;
   const f=RUGS[l].f, quilt=l>=5?Array.from({length:l-3},(_,i)=>`<path d="M${30+i*12} 13V48" stroke="#ecebe4" stroke-width="1.4" stroke-dasharray="2.5 2.5"/>`).join(''):'';
-  return `<svg viewBox="2 4 92 53" aria-hidden="true">${l>=8?`<path d="M10 22C8 16 6 12 3 9L9 6C14 9 18 12 20 16Z" fill="${f}" stroke="#232220" stroke-width="2"/>`:''}
-    <path d="M10 22C12 14 18 9 26 8L32 12C42 10 60 9 74 10C84 11 90 17 91 27L91 46C91 50 88 52 84 52L18 52C13 52 10 49 10 45Z" fill="${f}" stroke="#232220" stroke-width="2.6" stroke-linejoin="round"/>${quilt}
-    <path d="M10 45C10 49 13 52 18 52L84 52C88 52 91 50 91 46" fill="none" stroke="#232220" stroke-width="4.5"/>
-    <rect x="9" y="25" width="12" height="4" rx="1" fill="#232220"/><rect x="9" y="33" width="12" height="4" rx="1" fill="#232220"/></svg>`;
+  return `<svg viewBox="2 4 92 53" aria-hidden="true"><path d="M10 22C12 14 18 9 26 8L32 12C42 10 60 9 74 10C84 11 90 17 91 27L91 46C91 50 88 52 84 52L18 52C13 52 10 49 10 45Z" fill="${f}" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>${quilt}
+    <path d="M10 45C10 49 13 52 18 52L84 52C88 52 91 50 91 46" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="9" y="25" width="12" height="4" rx="1" fill="currentColor"/><rect x="9" y="33" width="12" height="4" rx="1" fill="currentColor"/></svg>`;
 }
-const seg=(path,opts)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button type="button" data-seg="${path}" data-v="${v}" aria-pressed="${String(getPath(path))===String(v)}">${l}</button>`).join('')}</div>`;
-function slider(path,label,min,max,step,unit,hint){
-  const v=getPath(path);
-  return `<div class="row"><div class="lab"><label for="sl-${path}">${label}</label><output id="out-${path}" class="num">${fmtUnit(v,unit)}</output></div>
-    <input type="range" id="sl-${path}" data-range="${path}" data-unit="${unit}" min="${min}" max="${max}" step="${step}" value="${v}" aria-describedby="h-${path}">
-    ${hint?`<div class="hint" id="h-${path}">${hint}</div>`:''}</div>`;
+const sunIcon=`<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+const moonIcon=`<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.5 10.6A5.6 5.6 0 0 1 5.4 2.2a6 6 0 1 0 8.4 8.4 5.6 5.6 0 0 1-2.3 0z" fill="currentColor"/></svg>`;
+const chev=`<svg class="chev" width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const rider=`<svg width="34" height="30" viewBox="8 -20 92 80" aria-hidden="true"><g><path d="M20 28C19 21 29 19 40 21L62 21C66 17 70 9 76 5L81 3L83 0L85 4L94 11C97 14 96 19 91 18L83 15C79 20 77 26 75 31C75 36 73 40 71 42L71 58L67 58L66 45L61 44L61 58L57 58L56 44L35 44L34 58L30 58L29 45L25 44L23 58L19 58L19 45C16 40 16 34 20 28Z"/><circle cx="50" cy="-14" r="4.5"/><path d="M47 -9C44 -3 44 4 46 10L42 22L47 23L51 12L55 18L58 16L52 5L53 -6Z"/></g></svg>`;
+function portrait(h){
+  if(h.appPhoto) return `<img src="${h.appPhoto}" alt="${esc(h.name)}">`;
+  if(h.photo&&h.photo.startsWith('data:')) return `<img class="bgblur" src="${h.photo}" alt=""><img class="fg" src="${h.photo}" alt="${esc(h.name)}">`;
+  return `<div class="nophoto">${LOGO(48)}<span>Add a photo with Adjust</span></div>`;
+}
+
+/* ---------- Top bar and connection pill ---------- */
+function syncState(){ return !connected()?{c:'off',t:'Not connected'}:S.sending?{c:'pending',t:'Sending…'}:dirty()?{c:'pending',t:'Not sent'}:{c:'ok',t:'Connected'}; }
+const syncPill=()=>{ const st=syncState(); return `<button type="button" class="sync ${st.c}" data-page="connection" data-goto="settings" aria-label="${st.t}. Open connection settings"><i></i>${st.t}</button>`; };
+const navBar=(back,sky)=>`<div class="navbar${sky?' sky':''}">${back?`<button type="button" class="back" data-page=""><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Settings</button>`:''}${LOGO(40)}${syncPill()}</div>`;
+function conflictBanner(){
+  if(!S.conflict) return '';
+  const b=S.conflict, who=b.updatedBy||'Someone', when=b.updatedAt?fmtWhen(b.updatedAt):'recently';
+  return `<div class="banner" role="alert"><b>${esc(who)} sent changes ${esc(when)}</b> while you were editing. Load their version to see it, or send yours over the top.
+    <div class="acts"><button type="button" class="btn quiet" id="cfLoad">Load their version</button><button type="button" class="btn" id="cfSave">Send mine anyway</button></div></div>`;
+}
+
+/* ---------- Today ---------- */
+function viewToday(){
+  const date=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/London'}).format(new Date());
+  const sky=skyNow(), now=sky.hour;
+  const head=`<style>:root{--sky1:${sky.c1};--sky2:${sky.c2}}</style>`+navBar(false,true)+`<section class="hero"><h1 class="large">Today</h1><p class="sub">${date}, ${esc(S.settings.location.name)}</p>
+    ${now?`<div class="now"><div class="temp">${fmt(now.temp)}°</div><div class="cond">${esc(condition(now))}<span>Feels like ${fmt(now.feels)}°, ${now.pop}% chance of rain</span></div></div>`:''}</section>`;
+  const P=S.forecast?periods():null, r=S.forecast?ridePlan():null;
+  let ride;
+  if(S.loading&&!S.forecast) ride=`<section class="noweather"><b>Getting the forecast for ${esc(S.settings.location.name)}…</b></section>`;
+  else if(!P) ride=`<section class="noweather" role="status"><b>No weather forecast</b>
+      <p>${S.forecastErr?`The forecast couldn’t be loaded: ${esc(S.forecastErr)}.`:'There’s no forecast for today yet.'} Rugs and the ride window need it, so they aren’t shown.</p>
+      <button type="button" class="btn quiet" id="retryWeather">Try again</button></section>`;
+  else ride=`<section class="ride ${r.overall}" aria-label="Ride window">${rider}<div><div class="t">${esc(r.label)}<span class="rate ${r.overall}">${({good:'Good',fair:'Fair',poor:'Poor'})[r.overall]}</span></div><div class="why">${esc(r.why)}</div></div></section>`;
+  const horses=S.settings.horses.map((h,i)=>{
+    const tag=(l,label,icon)=>`<div class="tag" style="--tint:${TINT[l]}"><span class="rugpic">${rugSvg(l)}</span><div><div class="when">${icon}${label}</div><div class="w">${RUGS[l].w}</div><div class="n">${RUGS[l].n}</div></div></div>`;
+    const about=[h.clipped?'Clipped':'Unclipped',`${h.coat} coat`,({hardy:'hardy',normal:'',cold:'feels the cold'})[h.cold]].filter(Boolean).join(', ');
+    const narrow=!h.appPhoto&&h.photo&&h.photo.startsWith('data:');
+    return `<article class="horse"><div class="photo${h.appPhoto?'':narrow?' narrow':' nopic'}">${portrait(h)}<h2>${esc(h.name||'Unnamed')}</h2><button type="button" class="adjust" data-horse="${i}" aria-label="Adjust ${esc(h.name)}">Adjust</button></div>
+      ${P?`<div class="tags">${tag(rugLevel(P.day,h),'Daytime',sunIcon)}${tag(rugLevel(P.night,h),'Overnight',moonIcon)}</div>`:''}
+      <div class="about">${esc(about)}</div></article>`;
+  }).join('');
+  return head+conflictBanner()+ride+horses;
+}
+
+/* ---------- Lists ---------- */
+function viewLists(){
+  const key=S.listTab, list=S.settings[key], open=n=>S.settings[n].filter(x=>!x.done).length;
+  const items=list.map((x,i)=>({...x,i}));
+  const due=d=>d?new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z')):'';
+  const row=x=>`<li class="item ${x.done?'done':''}">
+    <button type="button" class="tick" data-tick="${x.i}" aria-pressed="${!!x.done}" aria-label="${x.done?'Mark as not done':'Mark as done'}">${x.done?'<svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>':''}</button>
+    <span><input class="text" type="text" data-text="${key}.${x.i}.text" value="${esc(x.text)}" aria-label="${key==='shopping'?'Shopping item':'Reminder'}" maxlength="${key==='shopping'?40:60}">${x.due?`<span class="due">Due ${due(x.due)}</span>`:''}</span>
+    <button type="button" class="del" data-del="${x.i}" aria-label="Delete ${esc(x.text)}">×</button></li>`;
+  const op=items.filter(x=>!x.done), dn=items.filter(x=>x.done);
+  const body=!items.length?`<p class="empty">${key==='shopping'?'Nothing to get. Add the first thing above, and it appears when someone presses Shopping on the frame.':'No reminders. Add one above and it appears on the frame after the next update. The frame shows the first four.'}</p>`
+    :(op.length?`<ul class="items">${op.map(row).join('')}</ul>`:`<p class="empty">All done.</p>`)+(dn.length?`<div class="ticked"><span>Ticked</span><button type="button" class="link" id="clearDone">Clear</button></div><ul class="items faded">${dn.map(row).join('')}</ul>`:'');
+  return navBar()+conflictBanner()+`<h1 class="large" style="margin-bottom:14px">Lists</h1>
+  <div class="switch" role="group" aria-label="Which list">
+    <button type="button" data-list="shopping" aria-pressed="${key==='shopping'}">Shopping<small>${open('shopping')}</small></button>
+    <button type="button" data-list="reminders" aria-pressed="${key==='reminders'}">Reminders<small>${open('reminders')}</small></button></div>
+  <form class="add" id="addForm"><input id="addText" type="text" autocomplete="off" maxlength="${key==='shopping'?40:60}" placeholder="${key==='shopping'?'Add something to get':'Add a reminder'}" aria-label="${key==='shopping'?'New shopping item':'New reminder'}"><button class="btn" type="submit">Add</button></form>
+  ${key==='reminders'?`<div class="duerow"><label for="addDue">Due date (optional)</label><input type="date" id="addDue"></div>`:''}
+  ${body}`;
+}
+
+/* ---------- Settings ---------- */
+const PAGES={
+  rugs:{title:'Rug rules',value:()=>`No rug above ${S.settings.rugs.noRugAbove}°C`,icon:'rug',tile:'#3D5A8C'},
+  ride:{title:'Ride window',value:()=>`Rain up to ${S.settings.ride.rainGood}%`,icon:'ride',tile:'#3D6A47'},
+  wildlife:{title:'Wildlife',value:()=>`${S.settings.wildlife.place}, ${S.settings.wildlife.radiusKm} km`,icon:'bird',tile:'#C98A1E'},
+  location:{title:'Weather location',value:()=>S.settings.location.name,icon:'pin',tile:'#C0453A'},
+  connection:{title:'Connection',value:()=>connected()?`Connected as ${S.conn.who||'this phone'}`:'Not connected',icon:'link',tile:'#7C7C84'},
+  share:{title:'Set up another phone',value:()=>'',icon:'phone',tile:'#5856D6'}
+};
+const ICONS={
+  rug:`<svg width="19" height="14" viewBox="20 12 70 44"><path d="M26 24C28 18 34 16 42 17L74 17C82 17 86 22 86 30L86 47C86 51 83 53 79 52L30 52C26 52 22 49 22 45L22 33C22 29 24 26 26 24Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/></svg>`,
+  ride:`<svg width="20" height="18" viewBox="8 -20 92 80"><g fill="currentColor"><path d="M20 28C19 21 29 19 40 21L62 21C66 17 70 9 76 5L81 3L83 0L85 4L94 11C97 14 96 19 91 18L83 15C79 20 77 26 75 31C75 36 73 40 71 42L71 58L67 58L66 45L61 44L61 58L57 58L56 44L35 44L34 58L30 58L29 45L25 44L23 58L19 58L19 45C16 40 16 34 20 28Z"/><circle cx="50" cy="-14" r="4.5"/><path d="M47 -9C44 -3 44 4 46 10L42 22L47 23L51 12L55 18L58 16L52 5L53 -6Z"/></g></svg>`,
+  bird:`<svg width="19" height="16" viewBox="0 0 24 20"><path d="M2 13c3 0 5-1 7-4 1.3-2.2 3-5 7-5 2 0 3 1 4 2l2 1-2 1c0 4.5-3.2 9-9.5 9C6 17 3.8 15.6 2 13z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="16.5" cy="6" r="1.1" fill="currentColor"/></svg>`,
+  pin:`<svg width="14" height="18" viewBox="0 0 14 18"><path d="M7 17C2 11 1 8.5 1 6.5a6 6 0 0 1 12 0c0 2-1 4.5-6 10.5z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="6.5" r="2" fill="currentColor"/></svg>`,
+  link:`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  phone:`<svg width="13" height="18" viewBox="0 0 16 24"><rect x="2" y="1.5" width="12" height="21" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M6 19h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`,
+  help:`<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="currentColor"/></svg>`
+};
+function viewSettings(){
+  if(S.page) return viewPage(S.page);
+  const row=k=>`<button type="button" class="srow" data-page="${k}"><span class="ic" style="--tile:${PAGES[k].tile}">${ICONS[PAGES[k].icon]}</span><span>${PAGES[k].title}</span><span class="v">${esc(PAGES[k].value())}</span>${chev}</button>`;
+  return navBar()+conflictBanner()+`<h1 class="large">Settings</h1>
+  <p class="sect">What the frame shows</p><div class="rows">${['rugs','ride','wildlife','location'].map(row).join('')}</div>
+  <p class="sect">Phones</p><div class="rows">${['connection','share'].map(row).join('')}</div>
+  <p class="sect">Help</p><div class="rows"><div class="cell inline" style="min-height:52px"><div><div>Show the tour next time the app opens</div><div class="hint">Turns itself off once the tour has played.</div></div><button type="button" class="toggle" role="switch" aria-checked="${tourPending()}" aria-label="Show the tour next time the app opens" id="tourSwitch"></button></div>
+    <button type="button" class="srow" id="showTour"><span class="ic" style="--tile:#2F8FC7">${ICONS.help}</span><span>Play the tour now</span><span class="v"></span>${chev}</button></div>`;
 }
 function fmtUnit(v,unit){
   if(unit==='c') return `${fmt(v)}°C`; if(unit==='pc') return `${v}%`; if(unit==='mph') return `${v} mph`;
   if(unit==='steps') return v==1?'1 weight up':`${v} weights up`; if(unit==='hours') return v==1?'1 hour':`${v} hours`;
   if(unit==='cstep') return `every ${v}°C`; return v;
 }
-
-/* ---------- Views ---------- */
-function renderToday(){
-  const el=document.getElementById('today');
-  if(S.tab==='reminders'||S.tab==='shopping'){ el.hidden=true; return; } el.hidden=false;
-  const head=`<div class="th"><span class="slab">Today with these settings</span><span>${esc(S.settings.location.name)}</span></div>`;
-  if(!S.forecast){ el.innerHTML=head+`<div class="empty">${S.forecastErr?`The forecast couldn’t be loaded (${esc(S.forecastErr)}). Open the app with an internet connection to see how your settings play out today.`:'Loading today’s forecast…'}</div>`; return; }
-  const k=londonKey(new Date()), F=S.forecast, sun=F.days[k];
-  const day=F.hours.filter(x=>x.t.startsWith(k)&&x.h*60>=toMin(sun.sunrise)-20&&(x.h+1)*60<=toMin(sun.sunset)+20);
-  const night=F.hours.filter(x=>x.t.startsWith(k)&&x.h>=17).concat(F.hours.filter(x=>x.t.startsWith(addDays(k,1))&&x.h<7));
-  const sd=stats(day), sn=stats(night);
-  const cell=(l,lab)=>`<div class="rugcell" title="${lab}">${rugSvg(l)}<b class="num">${RUGS[l].w}</b><i>${lab}</i></div>`;
-  const rows=S.settings.horses.map(h=>{
-    const dl=rugLevel(sd,h), nl=rugLevel(sn,h);
-    return `<div class="trow">${h.photo?`<img src="${h.photo}" alt="">`:'<div class="ph"></div>'}
-      <div><div class="nm slab">${esc(h.name||'Unnamed')}</div><div class="sub">${h.clipped?'Clipped':'Unclipped'}, ${h.coat} coat</div></div>
-      ${cell(dl,'Daytime')}${cell(nl,'Overnight')}</div>`;
-  }).join('');
-  const r=ridePlan();
-  const ride=r?`<div class="ride"><span class="t num">${esc(r.label)}</span><span class="pill slab ${r.overall}">${({good:'Good',fair:'Fair',poor:'Poor'})[r.overall]}</span><span class="why">${esc(r.why)}</span></div>`:'';
-  el.innerHTML=head+rows+ride;
+function slider(path,label,min,max,step,unit,hint){
+  const v=getPath(path);
+  return `<div class="cell"><div class="lab"><label for="r-${path}">${label}</label><output id="o-${path}">${fmtUnit(v,unit)}</output></div>
+    <input type="range" id="r-${path}" data-range="${path}" data-unit="${unit}" min="${min}" max="${max}" step="${step}" value="${v}">${hint?`<div class="hint">${hint}</div>`:''}</div>`;
+}
+function choice(path,opts,label,hint){
+  return `<div class="cell"><div class="lab">${label}</div><div class="seg" role="group" aria-label="${esc(label)}">${opts.map(([v,l])=>`<button type="button" data-set="${path}" data-v="${v}" aria-pressed="${String(getPath(path))===String(v)}">${l}</button>`).join('')}</div>${hint?`<div class="hint">${hint}</div>`:''}</div>`;
+}
+function toggle(path,label,hint){
+  return `<div class="cell inline"><div><div>${label}</div>${hint?`<div class="hint">${hint}</div>`:''}</div><button type="button" class="toggle" role="switch" aria-checked="${!!getPath(path)}" aria-label="${esc(label)}" data-toggle="${path}"></button></div>`;
+}
+const group=(...cells)=>`<div class="group" style="margin-bottom:16px">${cells.join('')}</div>`;
+function bands(){
+  const R=S.settings.rugs, out=[];
+  for(let l=0;l<=7;l++){ const hi=R.noRugAbove-(l-1)*R.step, lo=hi-R.step;
+    const t=l===0?`${fmt(R.noRugAbove)}°C and above`:l===7?`Below ${fmt(hi)}°C`:`${fmt(lo)} to ${fmt(hi)}°C`;
+    out.push(`<div class="band"><span class="rugpic" style="color:var(--ink)">${rugSvg(l)}</span><b>${RUGS[l].w}</b><span>${t}</span></div>`); }
+  return out.join('');
+}
+const placeSearch=(forWhat)=>`<form class="add" data-placefor="${forWhat}" style="margin:12px 0 0"><input id="placeQ" type="text" autocomplete="off" placeholder="Search for a place" aria-label="Search for a place"><button class="btn" type="submit">Find</button></form>
+  <div class="places" aria-live="polite">${S.placeFor===forWhat?S.placeResults:''}</div>`;
+function viewPage(k){
+  const back=navBar(true)+conflictBanner(), W=S.settings.wildlife;
+  if(k==='rugs') return `<div class="page">${back}<h1 class="large">Rug rules</h1><p class="lede">Rugs follow the coldest feels-like temperature in the day and overnight. Each horse’s details then move it up or down. The frame uses the same rules.</p>
+    ${group(`<div class="cell"><div class="lab">Bands for a typical horse</div><div class="bands" id="bands">${bands()}</div></div>`)}
+    ${group(slider('rugs.noRugAbove','No rug at or above',8,20,1,'c'),slider('rugs.step','Next weight up',2,5,1,'cstep'),slider('rugs.clippedExtra','Clipped horses',1,3,1,'steps'))}
+    ${group(toggle('rugs.wetExtra','Extra weight when wet','More than 2 mm of rain, or a 70% chance.'),slider('rugs.gustExtra','Extra weight when gusts reach',20,50,1,'mph','Wet and windy together still add only one weight.'))}</div>`;
+  if(k==='ride') return `<div class="page">${back}<h1 class="large">Ride window</h1><p class="lede">The frame finds the longest stretch of daylight within these limits and rates it good, fair or poor.</p>
+    ${group(slider('ride.rainGood','Rain chance good up to',10,50,5,'pc'),slider('ride.rainPoor','Rain chance poor above',35,85,5,'pc'))}
+    ${group(slider('ride.gustGood','Gusts good below',12,35,1,'mph'),slider('ride.gustPoor','Gusts poor from',18,45,1,'mph'))}
+    ${group(slider('ride.feelsGood','Coldest good feels-like',-5,10,1,'c'),slider('ride.minHours','Shortest useful window',1,4,1,'hours'))}</div>`;
+  if(k==='wildlife') return `<div class="page">${back}<h1 class="large">Wildlife</h1><p class="lede">The frame’s Wildlife button shows the latest sighting with a photo near this place, from iNaturalist.</p>
+    <div class="group" style="margin-bottom:16px"><div class="cell"><div class="lab"><span>Place</span><output>${esc(W.place)}</output></div><div class="hint">${Number(W.lat).toFixed(4)}, ${Number(W.lon).toFixed(4)}</div>
+      ${placeSearch('wildlife')}<div class="acts" style="justify-content:flex-start"><button type="button" class="link" id="wildHere">Use where I am now</button></div></div></div>
+    ${group(choice('wildlife.radiusKm',[[1,'1 km'],[2,'2 km'],[5,'5 km'],[10,'10 km']],'How far to look','Further finds more sightings, especially in winter.'),
+      `<div class="cell"><div class="lab">What to show</div><div class="chips">${`<button type="button" data-group="all" aria-pressed="${!W.groups.length}">Everything</button>`+GROUPS.map(([v,l])=>`<button type="button" data-group="${v}" aria-pressed="${W.groups.includes(v)}">${l}</button>`).join('')}</div></div>`)}
+    ${group(toggle('wildlife.researchOnly','Confirmed identifications only','Fewer sightings, but the name has been agreed by others.'))}</div>`;
+  if(k==='location') return `<div class="page">${back}<h1 class="large">Weather location</h1><p class="lede">The forecast, rugs and ride window are worked out for this place, here and on the frame. Usually the yard.</p>
+    <div class="group"><div class="cell"><div class="lab"><span>Forecast for</span><output>${esc(S.settings.location.name)}</output></div>
+      <div class="hint">${S.settings.location.lat}, ${S.settings.location.lon}</div>${placeSearch('location')}
+      ${S.settings.location.name!=='Alconbury'?`<div class="acts" style="justify-content:flex-start"><button type="button" class="link" id="resetLoc">Back to Alconbury</button></div>`:''}</div></div></div>`;
+  if(k==='connection'){ const c=S.conn;
+    return `<div class="page">${back}<h1 class="large">Connection</h1><p class="lede">This phone sends changes to the frame through your GitHub repository. Until it’s connected, changes stay on this phone.</p>
+    ${group(`<div class="cell"><div class="l" style="font-size:15px;color:var(--muted)">Who uses this phone</div><div class="seg" role="group" aria-label="Who uses this phone">${['Dave','Aruna'].map(w=>`<button type="button" data-who="${w}" aria-pressed="${c.who===w}">${w}</button>`).join('')}</div></div>`,
+      `<div class="cell"><label for="ghOwner">GitHub account name</label><input class="field-in" type="text" id="ghOwner" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(c.owner)}" placeholder="e.g. pettigrew563-design"></div>`,
+      `<div class="cell"><label for="ghRepo">Repository</label><input class="field-in" type="text" id="ghRepo" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(c.repo||'yardmate')}"></div>`,
+      `<div class="cell"><label for="ghToken">Access token</label><input class="field-in" type="password" id="ghToken" autocomplete="off" spellcheck="false" value="${esc(c.token)}" placeholder="github_pat_…"><div class="hint">Stored on this phone only.</div>
+        <div class="acts"><button type="button" class="btn quiet" id="disconnectBtn">Disconnect</button><button type="button" class="btn" id="connectBtn">Connect</button></div></div>`)}
+    <p class="status" id="connStatus">${esc(S.status||(connected()?`Connected to ${c.owner}/${c.repo}.`:'Not connected.'))}${S.settings.updatedBy?` Last sent by ${esc(S.settings.updatedBy)}${S.settings.updatedAt?`, ${esc(fmtWhen(S.settings.updatedAt))}`:''}.`:''}</p>
+    <p class="sect">Settings file</p>
+    ${group(`<div class="cell"><div class="hint" style="margin:0">For testing screen designs on a computer.</div><div class="acts" style="justify-content:flex-start"><button type="button" class="btn quiet" id="exportBtn">Download</button><label class="btn quiet" style="cursor:pointer">Load file<input type="file" id="importFile" accept="application/json,.json" hidden></label></div></div>`)}
+    </div>`; }
+  if(k==='share') return `<div class="page">${back}<h1 class="large">Set up another phone</h1><p class="lede">Makes a link that sets up the app in one tap. It contains the token you enter here, so send it privately and delete the message once it’s been used.</p>
+    ${group(`<div class="cell"><div class="l" style="font-size:15px;color:var(--muted)">For</div><div class="seg" role="group" aria-label="Who the link is for">${['Dave','Aruna'].map(w=>`<button type="button" data-linkwho="${w}" aria-pressed="${S.linkWho===w}">${w}</button>`).join('')}</div></div>`,
+      `<div class="cell"><label for="linkToken">Their access token</label><input class="field-in" type="password" id="linkToken" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+        <div class="acts"><button type="button" class="btn" id="makeLinkBtn">Share setup link</button></div></div>`)}
+    <p class="status" id="connStatus">${esc(S.status)}</p></div>`;
+  return '';
 }
 
-function viewHorses(){
-  return `<h2>Horses</h2><p class="lede">These details set each horse’s rug advice on the frame. Photos look best as close-ups of the head, cropped tall and narrow.</p>
-  <div class="group">${S.settings.horses.map((h,i)=>`
-    <div class="horse">
-      <div class="photo">${h.photo?`<img src="${h.photo}" alt="${esc(h.name)}">`:''}<label>${h.photo?'Change photo':'Add photo'}<input type="file" accept="image/*" data-photo="${i}"></label></div>
-      <div class="fields">
-        <div><label class="lbl" for="nm${i}">Name</label><input type="text" id="nm${i}" data-text="horses.${i}.name" value="${esc(h.name)}" autocomplete="off"></div>
-        <div><label class="lbl" for="br${i}">Breed</label><input type="text" id="br${i}" data-text="horses.${i}.breed" value="${esc(h.breed)}" autocomplete="off"></div>
-        <div><span class="lbl">Clipping</span>${seg(`horses.${i}.clipped`,[[false,'Unclipped'],[true,'Clipped']])}</div>
-        <div><span class="lbl">Coat</span>${seg(`horses.${i}.coat`,[['winter','Winter'],['summer','Summer']])}</div>
-        <div><span class="lbl">Copes with cold</span>${seg(`horses.${i}.cold`,[['hardy','Hardy'],['normal','Normal'],['cold','Feels it']])}</div>
-      </div>
-    </div>`).join('')}</div>`;
+/* ---------- Horse sheet ---------- */
+function openHorse(i){
+  const h=S.settings.horses[i], P=S.forecast?periods():null;
+  const seg=(key,opts,label)=>`<div class="cell"><div class="l">${label}</div><div class="seg" role="group" aria-label="${label}">${opts.map(([v,l])=>`<button type="button" data-h="${i}" data-hk="${key}" data-v="${v}" aria-pressed="${String(h[key])===String(v)}">${l}</button>`).join('')}</div></div>`;
+  document.getElementById('sheet').innerHTML=`<div class="grab"></div><h3 id="sheetTitle">${esc(h.name||'Unnamed')}</h3>
+    <p class="now">${P?`Today: <b>${RUGS[rugLevel(P.day,h)].w}</b> in the day, <b>${RUGS[rugLevel(P.night,h)].w}</b> overnight`:'Rugs show here when the forecast has loaded.'}</p>
+    <div class="group" style="margin-bottom:16px">${seg('clipped',[[false,'Unclipped'],[true,'Clipped']],'Clipping')}
+    ${seg('coat',[['winter','Winter coat'],['summer','Summer coat']],'Coat')}
+    ${seg('cold',[['hardy','Hardy'],['normal','Normal'],['cold','Feels the cold']],'Copes with cold')}</div>
+    <div class="group" style="margin-bottom:16px"><div class="cell"><div class="l">Name</div><input type="text" data-text="horses.${i}.name" value="${esc(h.name)}" autocomplete="off" maxlength="20"></div>
+    <div class="cell"><div class="l">Breed</div><input type="text" data-text="horses.${i}.breed" value="${esc(h.breed||'')}" autocomplete="off" maxlength="30"></div>
+    <div class="cell inline"><span>Photo</span><label class="link" style="cursor:pointer">${h.photo?'Change photo':'Add a photo'}<input type="file" accept="image/*" data-hphoto="${i}" hidden></label></div></div>
+    <button type="button" class="btn" id="sheetDone" style="width:100%">Done</button>`;
+  document.getElementById('sheetWrap').classList.add('open'); S.sheet=i;
 }
+function closeSheet(){ document.getElementById('sheetWrap').classList.remove('open'); S.sheet=null; render(); }
 
-function rugChart(){
-  const R=S.settings.rugs, rows=[];
-  for(let l=0;l<=7;l++){
-    let txt;
-    if(l===0) txt=`<b>${fmt(R.noRugAbove)}°C</b> and above`;
-    else { const hi=R.noRugAbove-(l-1)*R.step, lo=hi-R.step; txt = l===7?`below <b>${fmt(hi)}°C</b>`:`<b>${fmt(lo)}</b> to <b>${fmt(hi)}°C</b>`; }
-    rows.push(`<div class="crow">${rugSvg(l)}<span class="w num">${RUGS[l].w}</span><span class="r">${txt}</span></div>`);
-  }
-  rows.push(`<div class="crow off">${rugSvg(8)}<span class="w num">400g</span><span class="r">Only with extra weights added</span></div>`);
-  return rows.join('');
-}
-function viewRugs(){
-  return `<h2>Rug bands</h2><p class="lede">Rugs are chosen from the coldest feels-like temperature in each period. The chart shows the bands for an unclipped horse in winter coat that copes normally with cold, in dry, calm weather.</p>
-  <div class="group"><div class="chart" id="rugChart">${rugChart()}</div></div>
-  <div class="group" style="margin-top:12px">
-    ${slider('rugs.noRugAbove','No rug at or above',8,20,1,'c','The point where no rug is needed in dry, calm weather.')}
-    ${slider('rugs.step','Next weight up',2,5,1,'cstep','How many degrees colder before moving to the next rug weight.')}
-    ${slider('rugs.clippedExtra','Clipped horses',1,3,1,'steps','Extra weights for a clipped horse.')}
-    <div class="row inline"><div><div style="font-weight:700">Extra weight when wet</div><div class="hint">More than 2 mm of rain or a 70% chance.</div></div>${seg('rugs.wetExtra',[[true,'On'],[false,'Off']])}</div>
-    ${slider('rugs.gustExtra','Extra weight when gusts reach',20,50,1,'mph','Wet and windy together still add one weight, not two.')}
-  </div>`;
-}
-
-function viewRiding(){
-  return `<h2>Ride window</h2><p class="lede">The frame looks for the longest stretch of daylight that meets these limits, then rates it good, fair or poor.</p>
-  <div class="group">
-    ${slider('ride.rainGood','Rain chance is good up to',10,50,5,'pc')}
-    ${slider('ride.rainPoor','Rain chance is poor above',35,85,5,'pc')}
-    ${slider('ride.gustGood','Gusts are good below',12,35,1,'mph')}
-    ${slider('ride.gustPoor','Gusts are poor from',20,50,1,'mph')}
-    ${slider('ride.feelsGood','Coldest good feels-like',-5,10,1,'c','Five degrees below this rates as fair, any colder as poor.')}
-    ${slider('ride.minHours','Shortest useful window',1,4,1,'hours')}
-  </div>`;
-}
-
-function viewReminders(){
-  const list=S.settings.reminders;
-  const due=d=>{ if(!d) return ''; const t=new Date(d+'T12:00:00Z'); return new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(t); };
-  return `<h2>Yard reminders</h2><p class="lede">The frame shows the first four in this list. Ticked items stay on the frame, ticked, until you clear them.</p>
-  <div class="group">
-    ${list.length?list.map((r,i)=>`<div class="rem ${r.done?'done':''}">
-      <button type="button" class="tick" data-tick="${i}" aria-pressed="${r.done}" aria-label="${r.done?'Mark as not done':'Mark as done'}">${r.done?'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>':''}</button>
-      <div><input type="text" data-text="reminders.${i}.text" value="${esc(r.text)}" aria-label="Reminder">${r.due?`<div class="due">Due ${due(r.due)}</div>`:''}</div>
-      <button type="button" class="del" data-del="${i}" aria-label="Delete ${esc(r.text)}">Delete</button></div>`).join(''):`<div class="row hint">No reminders. Add one below and it will appear on the frame after the next update.</div>`}
-    <div class="addrow"><input type="text" id="newRem" placeholder="New reminder, e.g. order feed" autocomplete="off" aria-label="New reminder"><button type="button" class="btn" id="addRem">Add</button>
-      <label for="newDue" style="grid-column:1/3;font-size:13.5px;font-weight:700;margin-top:2px">Due date (optional)<input type="date" id="newDue"></label></div>
-  </div>
-  <div style="margin-top:12px;display:flex;justify-content:flex-end"><button type="button" class="btn" id="clearDone" ${list.some(r=>r.done)?'':'disabled'}>Clear ticked items</button></div>`;
-}
-
-function viewShopping(){
-  const list=S.settings.shopping||(S.settings.shopping=[]);
-  return `<h2>Shopping list</h2><p class="lede">Shown on the frame when someone presses its Shopping button. Tick things off as you get them.</p>
-  <div class="group">
-    ${list.length?list.map((r,i)=>`<div class="rem ${r.done?'done':''}">
-      <button type="button" class="tick" data-shoptick="${i}" aria-pressed="${!!r.done}" aria-label="${r.done?'Mark as still needed':'Mark as got'}">${r.done?'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>':''}</button>
-      <div><input type="text" data-text="shopping.${i}.text" value="${esc(r.text)}" aria-label="Shopping item"></div>
-      <button type="button" class="del" data-shopdel="${i}" aria-label="Delete ${esc(r.text)}">Delete</button></div>`).join(''):`<div class="row hint">The list is empty. Add what you need below.</div>`}
-    <div class="addrow"><input type="text" id="newShop" placeholder="Add an item, e.g. hoof oil" autocomplete="off" aria-label="New shopping item"><button type="button" class="btn" id="addShop">Add</button></div>
-  </div>
-  <div style="margin-top:12px;display:flex;justify-content:flex-end"><button type="button" class="btn" id="clearShop" ${list.some(r=>r.done)?'':'disabled'}>Clear ticked items</button></div>`;
-}
-const VIEWS={horses:viewHorses,rugs:viewRugs,riding:viewRiding,reminders:viewReminders,shopping:viewShopping};
-function render(){
-  document.getElementById('view').innerHTML=VIEWS[S.tab]();
-  document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===S.tab?'page':'false'));
-  renderToday(); renderBar();
-}
-function renderBar(){
-  const m=document.getElementById('msg'), saveB=document.getElementById('saveBtn');
-  saveB.disabled=!dirty();
-  const last=S.settings.updatedBy?` Last saved by <b>${esc(S.settings.updatedBy)}</b>${S.settings.updatedAt?`, ${esc(fmtWhen(S.settings.updatedAt))}`:''}.`:'';
-  m.innerHTML = dirty() ? `<b>Unsaved changes</b>` : `No changes.${last}`;
-  document.getElementById('connLabel').textContent=connected()?'Connected':'Not connected';
-  document.getElementById('connDot').setAttribute('fill',connected()?'currentColor':'none');
-  document.getElementById('whoLabel').textContent=S.conn.who?`for ${S.conn.who}`:'settings';
-}
-function fmtWhen(iso){ const d=new Date(iso); return isNaN(d)?iso:new Intl.DateTimeFormat('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'}).format(d); }
-
-/* ---------- Events ---------- */
-document.addEventListener('click',e=>{
-  const t=e.target.closest('button'); if(!t) return;
-  if(t.dataset.tab){ S.tab=t.dataset.tab; render(); window.scrollTo(0,0); return; }
-  if(t.dataset.seg){ let v=t.dataset.v; if(v==='true') v=true; else if(v==='false') v=false; setPath(t.dataset.seg,v); render(); return; }
-  if(t.dataset.tick){ const r=S.settings.reminders[+t.dataset.tick]; r.done=!r.done; store.set('yardmate-settings-draft',S.settings); render(); return; }
-  if(t.dataset.del){ S.settings.reminders.splice(+t.dataset.del,1); store.set('yardmate-settings-draft',S.settings); render(); return; }
-  if(t.id==='addRem'){ addReminder(); return; }
-  if(t.dataset.shoptick){ const r=S.settings.shopping[+t.dataset.shoptick]; r.done=!r.done; store.set('yardmate-settings-draft',S.settings); render(); return; }
-  if(t.dataset.shopdel){ S.settings.shopping.splice(+t.dataset.shopdel,1); store.set('yardmate-settings-draft',S.settings); render(); return; }
-  if(t.id==='addShop'){ addShop(); return; }
-  if(t.id==='clearShop'){ S.settings.shopping=S.settings.shopping.filter(r=>!r.done); store.set('yardmate-settings-draft',S.settings); render(); return; }
-  if(t.id==='clearDone'){ S.settings.reminders=S.settings.reminders.filter(r=>!r.done); store.set('yardmate-settings-draft',S.settings); render(); return; }
-});
-function addReminder(){
-  const i=document.getElementById('newRem'), d=document.getElementById('newDue'), txt=i.value.trim();
-  if(!txt){ i.focus(); return; }
-  S.settings.reminders.push({id:'r'+Date.now(),text:txt,due:d.value||'',done:false});
-  store.set('yardmate-settings-draft',S.settings); render();
-  document.getElementById('newRem').focus();
-}
-function addShop(){
-  const i=document.getElementById('newShop'), txt=i.value.trim();
-  if(!txt){ i.focus(); return; }
-  (S.settings.shopping=S.settings.shopping||[]).push({id:'s'+Date.now(),text:txt.slice(0,40),done:false});
-  store.set('yardmate-settings-draft',S.settings); render();
-  document.getElementById('newShop').focus();
-}
-document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='newRem'){ e.preventDefault(); addReminder(); } if(e.key==='Enter'&&e.target.id==='newShop'){ e.preventDefault(); addShop(); } });
-document.addEventListener('input',e=>{
-  const el=e.target;
-  if(el.dataset.range){
-    const p=el.dataset.range, v=Number(el.value);
-    setPath(p,v);
-    // keep paired limits sensible
-    const R=S.settings.ride;
-    if(p==='ride.rainGood'&&R.rainPoor<v+5) { R.rainPoor=v+5; syncRange('ride.rainPoor'); }
-    if(p==='ride.rainPoor'&&R.rainGood>v-5) { R.rainGood=v-5; syncRange('ride.rainGood'); }
-    if(p==='ride.gustGood'&&R.gustPoor<v+2) { R.gustPoor=v+2; syncRange('ride.gustPoor'); }
-    if(p==='ride.gustPoor'&&R.gustGood>v-2) { R.gustGood=v-2; syncRange('ride.gustGood'); }
-    document.getElementById('out-'+p).textContent=fmtUnit(v,el.dataset.unit);
-    const ch=document.getElementById('rugChart'); if(ch) ch.innerHTML=rugChart();
-    renderToday(); renderBar(); return;
-  }
-  if(el.dataset.text){ setPath(el.dataset.text,el.value); renderToday(); renderBar(); }
-});
-function syncRange(p){ const el=document.getElementById('sl-'+p); if(!el) return; el.value=getPath(p); document.getElementById('out-'+p).textContent=fmtUnit(getPath(p),el.dataset.unit); }
-document.addEventListener('change',async e=>{
-  const el=e.target;
-  if(el.dataset.photo!==undefined){
-    const f=el.files[0]; if(!f) return;
-    try{ S.settings.horses[+el.dataset.photo].photo=await shrinkPhoto(f); store.set('yardmate-settings-draft',S.settings); render(); }
-    catch(err){ flash(err.message); }
-  }
-  if(el.id==='importFile'){
-    const f=el.files[0]; if(!f) return;
-    try{ const j=JSON.parse(await f.text()); if(!j.horses||!j.rugs||!j.ride) throw new Error('That file is not a Yard Mate settings file.');
-      S.settings=Object.assign(clone(DEFAULTS),j); store.set('yardmate-settings-draft',S.settings); render(); setConnStatus('Settings loaded from the file. Save changes to keep them.'); }
-    catch(err){ setConnStatus(err.message||'That file could not be read.'); }
-    el.value='';
-  }
-});
-
-/* Photos are stored small; the frame does its own six-colour dithering */
-function shrinkPhoto(file){
+/* ---------- Photos: a tall crop for the frame, a landscape copy for this app ---------- */
+function cropTo(file,W,H,q){
   return new Promise((res,rej)=>{
     const img=new Image(), url=URL.createObjectURL(file);
-    img.onload=()=>{ const W=168,H=328,c=document.createElement('canvas'); c.width=W; c.height=H;
+    img.onload=()=>{ const c=document.createElement('canvas'); c.width=W; c.height=H;
       const g=c.getContext('2d'), sc=Math.max(W/img.width,H/img.height), sw=W/sc, sh=H/sc;
-      g.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,0,0,W,H); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',0.82)); };
-    img.onerror=()=>rej(new Error('That photo could not be read. Try a JPEG or PNG.'));
+      g.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,0,0,W,H); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',q)); };
+    img.onerror=()=>rej(new Error('That photo couldn’t be read. Try a JPEG or PNG.'));
     img.src=url;
   });
 }
 
+/* ---------- Tour (shown once on each phone; replay from Settings) ---------- */
+const TOUR_KEY='yardmate-tour-next';
+const tourPending=()=>{ try{ return localStorage.getItem(TOUR_KEY)!=='off'; }catch(e){ return true; } };
+const setTourPending=on=>{ try{ localStorage.setItem(TOUR_KEY,on?'on':'off'); }catch(e){} };
+function tourSlides(){
+  const names=S.settings.horses.map(h=>h.name).filter(Boolean), both=names.length>1?`${names[0]} and ${names[1]}`:names[0]||'your horses';
+  const mine=S.conn.who==='Aruna';
+  return [
+    {ch:'The frame',img:'01-meet-yardmate',h:'Meet YardMate',p:[`YardMate is a picture frame that shows ${esc(both)}’s day. Hang it somewhere you pass every day, like by the back door, where the Wi-Fi reaches.`,'It updates itself early every morning, so there’s nothing to switch on.']},
+    {ch:'The frame',img:'02-read-the-day',h:'Read the day',p:['Each horse has its rug for the day and for overnight. The frame also shows the weather, whether it’s a good day to ride, and your reminders.']},
+    {ch:'The frame',img:'03-act-on-it',h:'Act on it',p:['Pick up the right rugs on your way out. If the ride window is green, it’s a good day for a ride.']},
+    {ch:'The frame',img:'04-press-for-more',h:'Press for more',list:[['Shopping','the shopping list'],['River','river levels on the Great Ouse'],['Wildlife','the latest wildlife spotted nearby'],['Horses','the day view, freshly updated']],p2:'Press once and the screen changes in about a minute. It goes back to the day view after half an hour.'},
+    {ch:'The frame',img:'05-find-my-phone',h:'Lost your phone?',p:[mine?'Press Ping on the frame and your phone rings, even when it’s on silent, so you can find it.':'Press Ping on the frame and Aruna’s phone rings, even when it’s on silent, so she can find it.']},
+    {ch:'The app',img:'06-app-on-your-phone',h:'The app on your phone',p:['This app is where you change what the frame shows. Today shows the same rugs and ride window as the frame, with the weather now.']},
+    {ch:'The app',img:'07-horses-and-lists',h:'Horses and lists',p:['Tap Adjust on a horse to say whether they’re clipped, which coat they have and how they cope with the cold. The rugs change to match.','Add shopping and reminders under Lists, and tick them off when they’re done.']},
+    {ch:'The app',img:'08-send-to-frame',h:'Send it to the frame',p:['When you’ve made changes, tap Send to frame. The pill at the top turns green once they’ve gone.','New screens are ready about three minutes after you send. The frame shows them at its early morning update, or sooner if someone presses a button.']},
+    {ch:'The app',img:'09-all-set',h:'You’re all set',p:['Everything else is in Settings, including this tour if you’d like to see it again.']}
+  ];
+}
+function openTour(){
+  const sl=tourSlides(), t=document.getElementById('tour');
+  t.innerHTML=`<button type="button" class="skip" id="tourSkip">Skip</button>
+    <div class="slides" id="slides">${sl.map((x,i)=>`<section class="slide" aria-roledescription="slide" aria-label="${i+1} of ${sl.length}"><div class="art"><span class="chapter">${x.ch}</span><img class="scene" src="tour/${x.img}.webp" alt="" ${i>1?'loading="lazy"':''} decoding="async"></div>
+      <div class="copy"><h2>${x.h}</h2>${(x.p||[]).map(t=>`<p>${t}</p>`).join('')}${x.list?`<ul class="btnlist">${x.list.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>`:''}${x.p2?`<p style="margin-top:10px">${x.p2}</p>`:''}</div></section>`).join('')}</div>
+    <div class="foot2"><button type="button" class="prev" id="tourPrev" style="visibility:hidden">Back</button><div class="dots" aria-hidden="true">${sl.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button type="button" class="next" id="tourNext">Next</button></div>`;
+  t.classList.add('on');
+  const box=document.getElementById('slides'), idx=()=>Math.round(box.scrollLeft/box.clientWidth);
+  const sync=()=>{ const i=idx(); t.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===i));
+    document.getElementById('tourNext').textContent=i===sl.length-1?'Get started':'Next';
+    document.getElementById('tourSkip').style.visibility=i===sl.length-1?'hidden':'visible';
+    document.getElementById('tourPrev').style.visibility=i===0?'hidden':'visible'; };
+  box.addEventListener('scroll',()=>{ clearTimeout(box._t); box._t=setTimeout(sync,60); });
+  document.getElementById('tourNext').onclick=()=>{ const i=idx(); if(i>=sl.length-1) return closeTour(); box.scrollTo({left:(i+1)*box.clientWidth,behavior:'smooth'}); };
+  document.getElementById('tourPrev').onclick=()=>{ const i=idx(); if(i>0) box.scrollTo({left:(i-1)*box.clientWidth,behavior:'smooth'}); };
+  document.getElementById('tourSkip').onclick=closeTour;
+  window.tourGo=i=>{ box.scrollLeft=i*box.clientWidth; sync(); };
+}
+function closeTour(){ document.getElementById('tour').classList.remove('on'); setTourPending(false); render(); }
+
+/* ---------- Render ---------- */
+function renderSend(){
+  const bar=document.getElementById('send');
+  bar.hidden=!dirty()||(!connected()&&S.tab==='settings'&&S.page==='connection');
+  bar.firstElementChild.innerHTML=connected()?`<span>${S.sending?'Sending…':'Changes not sent yet'}</span><button type="button" id="sendBtn" ${S.sending?'disabled':''}>Send to frame</button>`
+    :`<span>Saved on this phone only</span><button type="button" data-page="connection" data-goto="settings">Connect</button>`;
+  document.querySelectorAll('.sync').forEach(el=>el.outerHTML=syncPill());
+}
+function render(){
+  document.getElementById('app').innerHTML=S.tab==='today'?viewToday():S.tab==='lists'?viewLists():viewSettings();
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===S.tab?'page':'false'));
+  renderSend();
+}
+
 /* ---------- Saving to GitHub ----------
    settings/settings.json holds everything except photos, which are separate
-   files (settings/photos/<horse>.jpg) so routine saves stay small. */
-function flash(t){ const m=document.getElementById('msg'); m.innerHTML=t; }
+   files: settings/photos/<horse>.jpg (tall, for the frame) and
+   settings/photos/<horse>-app.jpg (landscape, for this app). */
 const SETTINGS_PATH='settings/settings.json';
 function b64encodeText(str){ const bytes=new TextEncoder().encode(str); let bin=''; for(let i=0;i<bytes.length;i+=0x8000) bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000)); return btoa(bin); }
 function b64decodeText(b64){ const bin=atob(b64.replace(/\s/g,'')); const bytes=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i); return new TextDecoder().decode(bytes); }
 async function gh(method,path,body,raw){
-  const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(S.conn.owner)}/${encodeURIComponent(S.conn.repo)}/contents/${path}${method==='GET'?'?ref=main&t='+Date.now():''}`,{
+  return fetch(`https://api.github.com/repos/${encodeURIComponent(S.conn.owner)}/${encodeURIComponent(S.conn.repo)}/contents/${path}${method==='GET'?'?ref=main&t='+Date.now():''}`,{
     method, cache:'no-store',
     headers:{'Authorization':'Bearer '+S.conn.token,'Accept':raw?'application/vnd.github.raw':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},
     body:body?JSON.stringify(body):undefined});
-  return r;
 }
 function explain(r){
   if(r.status===401) return 'The access token wasn’t accepted. Check it, or make a new one.';
@@ -536,129 +654,186 @@ function explain(r){
   if(r.status===404) return 'Repository or settings file not found. Check the account name and repository.';
   return 'GitHub replied '+r.status+'.';
 }
-async function blobToDataURL(b){ return new Promise(res=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.readAsDataURL(b); }); }
-
+const blobToDataURL=b=>new Promise(res=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.readAsDataURL(b); });
+async function fetchPhoto(path){ const pr=await gh('GET',path,null,true); return pr.ok?blobToDataURL(await pr.blob()):null; }
 async function pull(){
   const r=await gh('GET',SETTINGS_PATH);
   if(!r.ok) throw new Error(explain(r));
-  const j=await r.json();
-  const remote=JSON.parse(b64decodeText(j.content));
+  const j=await r.json(), remote=JSON.parse(b64decodeText(j.content));
   S.sha=j.sha; S.photoSaved={};
-  // Fetch each horse's photo so it can be previewed and edited.
   for(const h of remote.horses||[]){
-    if(h.photo&&!h.photo.startsWith('data:')){
-      const pr=await gh('GET',h.photo,null,true);
-      if(pr.ok){ const d=await blobToDataURL(await pr.blob()); S.photoSaved[h.id]=d; h.photo=d; } else h.photo=null;
-    }
+    if(h.photo&&!h.photo.startsWith('data:')){ const d=await fetchPhoto(h.photo); S.photoSaved[h.id]=d; h.photo=d; }
+    if(h.appPhoto&&!h.appPhoto.startsWith('data:')){ const d=await fetchPhoto(h.appPhoto); S.photoSaved[h.id+'-app']=d; h.appPhoto=d; }
   }
-  S.settings=Object.assign(clone(DEFAULTS),remote);
-  S.savedJSON=JSON.stringify(S.settings); store.set('yardmate-settings-saved',S.settings); store.set('yardmate-settings-draft',S.settings);
-  render();
-  loadForecast();
+  S.settings=withDefaults(remote);
+  S.savedJSON=JSON.stringify(S.settings); store.set('yardmate-settings-saved',S.settings); keepDraft();
+  S.conflict=null; render(); loadForecast();
   return remote;
 }
+async function uploadPhoto(path,dataUrl,label,who){
+  const ex=await gh('GET',path); const sha=ex.ok?(await ex.json()).sha:undefined;
+  const r=await gh('PUT',path,{message:`${label} updated by ${who||'the app'}`,content:dataUrl.split(',')[1],sha,branch:'main'});
+  if(!r.ok) throw new Error(explain(r));
+}
 async function save(force){
-  if(!connected()){
-    S.settings.updatedBy=S.conn.who||''; S.settings.updatedAt=new Date().toISOString();
-    store.set('yardmate-settings-saved',S.settings); store.set('yardmate-settings-draft',S.settings);
-    S.savedJSON=JSON.stringify(S.settings); renderBar();
-    flash('<b>Saved on this phone.</b> Connect to GitHub (top right) to send changes to the frame.'); return;
-  }
-  const btn=document.getElementById('saveBtn'); btn.disabled=true; flash('Saving…');
+  if(!connected()){ toast('Saved on this phone. Connect to GitHub to send changes to the frame.'); return; }
+  S.sending=true; renderSend();
   try{
     if(force){ const r=await gh('GET',SETTINGS_PATH); if(r.ok) S.sha=(await r.json()).sha; }
     const out=clone(S.settings);
     out.updatedBy=S.conn.who||''; out.updatedAt=new Date().toISOString();
-    // Upload any changed photos first, then point the settings at them.
     for(const h of out.horses){
-      if(h.photo&&h.photo.startsWith('data:')&&S.photoSaved[h.id]!==h.photo){
-        const path=`settings/photos/${h.id}.jpg`;
-        const ex=await gh('GET',path); const sha=ex.ok?(await ex.json()).sha:undefined;
-        const r=await gh('PUT',path,{message:`Photo of ${h.name} updated by ${out.updatedBy||'the app'}`,content:h.photo.split(',')[1],sha,branch:'main'});
-        if(!r.ok) throw new Error(explain(r));
-        S.photoSaved[h.id]=h.photo;
+      if(h.photo&&h.photo.startsWith('data:')){
+        if(S.photoSaved[h.id]!==h.photo){ await uploadPhoto(`settings/photos/${h.id}.jpg`,h.photo,`Photo of ${h.name}`,out.updatedBy); S.photoSaved[h.id]=h.photo; }
+        h.photo=`settings/photos/${h.id}.jpg`;
       }
-      if(h.photo&&h.photo.startsWith('data:')) h.photo=`settings/photos/${h.id}.jpg`;
+      if(h.appPhoto&&h.appPhoto.startsWith('data:')){
+        if(S.photoSaved[h.id+'-app']!==h.appPhoto){ await uploadPhoto(`settings/photos/${h.id}-app.jpg`,h.appPhoto,`App photo of ${h.name}`,out.updatedBy); S.photoSaved[h.id+'-app']=h.appPhoto; }
+        h.appPhoto=`settings/photos/${h.id}-app.jpg`;
+      }
     }
     const r=await gh('PUT',SETTINGS_PATH,{message:`Settings updated by ${out.updatedBy||'the app'}`,content:b64encodeText(JSON.stringify(out,null,2)+'\n'),sha:S.sha,branch:'main'});
-    if(r.status===409||r.status===422){ const cur=await gh('GET',SETTINGS_PATH); const j=cur.ok?JSON.parse(b64decodeText((await cur.json()).content)):{}; showConflict(j); return; }
+    if(r.status===409||r.status===422){ const cur=await gh('GET',SETTINGS_PATH); S.conflict=cur.ok?JSON.parse(b64decodeText((await cur.json()).content)):{}; scrollTo(0,0); return; }
     if(!r.ok) throw new Error(explain(r));
     S.sha=(await r.json()).content.sha;
     S.settings.updatedBy=out.updatedBy; S.settings.updatedAt=out.updatedAt;
-    S.savedJSON=JSON.stringify(S.settings); store.set('yardmate-settings-saved',S.settings); store.set('yardmate-settings-draft',S.settings);
-    document.getElementById('conflict').hidden=true; renderBar();
-    flash('<b>Saved.</b> A new screen is ready in about three minutes; the frame shows it when it next wakes.');
-  }catch(e){ flash(`<b>Not saved.</b> ${esc(e.message)} Your changes are still on this phone.`); }
-  finally{ document.getElementById('saveBtn').disabled=!dirty(); }
+    S.savedJSON=JSON.stringify(S.settings); store.set('yardmate-settings-saved',S.settings); keepDraft();
+    S.conflict=null;
+    toast('Sent. A new screen is ready in about three minutes.');
+  }catch(e){ toast(`Not sent. ${esc(e.message)} Your changes are still on this phone.`,true); }
+  finally{ S.sending=false; render(); }
 }
-function showConflict(b){
-  const who=(b&&b.updatedBy)||'Someone', when=b&&b.updatedAt?fmtWhen(b.updatedAt):'recently';
-  const el=document.getElementById('conflict');
-  el.innerHTML=`<b>${esc(who)} saved changes ${esc(when)}</b> while you were editing. Load their version to see it, or save yours over the top.
-    <div class="acts"><button type="button" class="btn" id="cfLoad">Load their version</button><button type="button" class="btn primary" id="cfSave">Save mine anyway</button></div>`;
-  el.hidden=false; flash('<b>Not saved yet.</b> See the message at the top.');
-  document.getElementById('cfLoad').onclick=async()=>{ try{ await pull(); el.hidden=true; flash('Loaded the latest settings.'); }catch(e){ flash(esc(e.message)); } };
-  document.getElementById('cfSave').onclick=()=>save(true);
-}
-document.getElementById('saveBtn').addEventListener('click',()=>save(false));
-
-/* ---------- Connection sheet ---------- */
-const dlg=document.getElementById('connDlg');
-function setConnStatus(t){ document.getElementById('connStatus').textContent=t; }
-function syncWho(){ document.querySelectorAll('#whoSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.who===S.conn.who))); }
-document.getElementById('openConn').addEventListener('click',()=>{
-  document.getElementById('ghOwner').value=S.conn.owner; document.getElementById('ghRepo').value=S.conn.repo||'yardmate'; document.getElementById('ghToken').value=S.conn.token; syncWho();
-  setConnStatus(connected()?`Connected to ${S.conn.owner}/${S.conn.repo}.`:'Not connected.');
-  if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
-});
-document.getElementById('whoSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; S.conn.who=b.dataset.who; store.set('yardmate-connection',S.conn); syncWho(); renderBar(); });
 async function connectWith(owner,repo,token){
   const prev={...S.conn};
-  S.conn.owner=owner; S.conn.repo=repo; S.conn.token=token; setConnStatus('Connecting…');
-  try{ await pull(); store.set('yardmate-connection',S.conn); setConnStatus(`Connected to ${owner}/${repo}. Showing the frame’s current settings.`); }
-  catch(e){ S.conn=prev; setConnStatus(`Couldn’t connect: ${e.message}`); }
-  renderBar();
+  S.conn.owner=owner; S.conn.repo=repo; S.conn.token=token; S.status='Connecting…'; render();
+  try{ await pull(); store.set('yardmate-connection',S.conn); S.status=`Connected to ${owner}/${repo}. Showing the frame’s current settings.`; }
+  catch(e){ S.conn=prev; S.status=`Couldn’t connect: ${e.message}`; }
+  render();
 }
-document.getElementById('connectBtn').addEventListener('click',()=>{
-  const owner=document.getElementById('ghOwner').value.trim(), repo=document.getElementById('ghRepo').value.trim(), token=document.getElementById('ghToken').value.trim();
-  if(!owner||!repo){ setConnStatus('Enter the GitHub account name and repository.'); return; }
-  if(!token){ setConnStatus('Enter the access token.'); return; }
-  connectWith(owner,repo,token);
-});
-document.getElementById('disconnectBtn').addEventListener('click',()=>{ S.conn.token=''; store.set('yardmate-connection',S.conn); document.getElementById('ghToken').value=''; setConnStatus('Disconnected. The token has been removed from this phone.'); renderBar(); });
-
-/* Setup links: #setup=<base64 JSON> sets up a phone in one tap */
-let linkWho='Aruna';
-document.getElementById('linkWhoSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; linkWho=b.dataset.who; document.querySelectorAll('#linkWhoSeg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); });
-document.getElementById('makeLinkBtn').addEventListener('click',async()=>{
-  const token=document.getElementById('linkToken').value.trim();
-  if(!connected()){ setConnStatus('Connect this phone first, so the link knows which repository to use.'); return; }
-  if(!token){ setConnStatus('Enter the token you made for them.'); return; }
-  const payload=b64encodeText(JSON.stringify({owner:S.conn.owner,repo:S.conn.repo,token,who:linkWho}));
-  const url=`${location.origin}${location.pathname}#setup=${payload}`;
-  try{
-    if(navigator.share){ await navigator.share({title:'Yard Mate setup',text:`Tap to set up Yard Mate for ${linkWho}:`,url}); setConnStatus('Setup link shared. Delete the message once it’s been used.'); }
-    else { await navigator.clipboard.writeText(url); setConnStatus('Setup link copied. Send it privately and delete it once used.'); }
-  }catch(e){ if(e&&e.name!=='AbortError') setConnStatus('Couldn’t share the link: '+e.message); }
-});
 async function consumeSetupLink(){
   const m=location.hash.match(/^#setup=(.+)$/); if(!m) return false;
-  history.replaceState(null,'',location.pathname+location.search);  // remove the token from the address bar
+  history.replaceState(null,'',location.pathname+location.search);   // take the token out of the address bar
   try{ const j=JSON.parse(b64decodeText(m[1])); S.conn.who=j.who||''; store.set('yardmate-connection',S.conn); await connectWith(j.owner,j.repo,j.token);
-       flash(connected()?`<b>Set up for ${esc(j.who||'you')}.</b> Add this page to your home screen to open it like an app.`:'<b>Setup link didn’t work.</b> Ask for a new one.'); }
-  catch(e){ flash('<b>That setup link is damaged.</b> Ask for a new one.'); }
+    toast(connected()?`Set up for ${esc(j.who||'you')}. Add this page to your home screen to open it like an app.`:'That setup link didn’t work. Ask for a new one.',!connected()); }
+  catch(e){ toast('That setup link is damaged. Ask for a new one.',true); }
   return true;
 }
 
-document.getElementById('exportBtn').addEventListener('click',()=>{
-  const blob=new Blob([JSON.stringify(S.settings,null,2)],{type:'application/json'}), a=document.createElement('a');
-  a.href=URL.createObjectURL(blob); a.download='yardmate-settings.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+/* ---------- Place search (weather location and wildlife) ---------- */
+async function findPlace(forWhat,q){
+  S.placeFor=forWhat; S.placeResults='<p class="hint">Searching…</p>'; render();
+  try{
+    const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=en&countryCode=GB`);
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const res=(await r.json()).results||[];
+    S.placeResults=res.length?res.map(p=>`<button type="button" data-place='${esc(JSON.stringify({n:p.name,la:+p.latitude.toFixed(4),lo:+p.longitude.toFixed(4)}))}'><b>${esc(p.name)}</b> <small>${esc([p.admin2,p.admin1].filter(Boolean).join(', '))}</small></button>`).join('')
+      :'<p class="hint">No UK places with that name.</p>';
+  }catch(e){ S.placeResults='<p class="hint">Couldn’t search just now. Check the phone has a connection.</p>'; }
+  render();
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click',async e=>{
+  if(e.target.id==='scrim'){ closeSheet(); return; }
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.tab){ S.tab=b.dataset.tab; S.page=null; S.status=''; render(); scrollTo(0,0); return; }
+  if(b.dataset.goto){ S.tab=b.dataset.goto; }
+  if(b.dataset.page!==undefined){ S.page=b.dataset.page||null; S.placeResults=''; S.status=''; render(); scrollTo(0,0); return; }
+  if(b.dataset.horse!==undefined){ openHorse(+b.dataset.horse); return; }
+  if(b.dataset.hk){ let v=b.dataset.v; if(v==='true')v=true; else if(v==='false')v=false; S.settings.horses[+b.dataset.h][b.dataset.hk]=v; keepDraft(); openHorse(+b.dataset.h); render(); return; }
+  if(b.id==='sheetDone'){ closeSheet(); return; }
+  if(b.dataset.list){ S.listTab=b.dataset.list; render(); return; }
+  if(b.dataset.tick!==undefined){ const x=S.settings[S.listTab][+b.dataset.tick]; x.done=!x.done; keepDraft(); render(); return; }
+  if(b.dataset.del!==undefined){ S.settings[S.listTab].splice(+b.dataset.del,1); keepDraft(); render(); return; }
+  if(b.id==='clearDone'){ S.settings[S.listTab]=S.settings[S.listTab].filter(x=>!x.done); keepDraft(); render(); return; }
+  if(b.dataset.toggle){ setPath(b.dataset.toggle,!getPath(b.dataset.toggle)); render(); return; }
+  if(b.dataset.set){ let v=b.dataset.v; if(v==='true')v=true; else if(v==='false')v=false; else if(/^\d+(\.\d+)?$/.test(v)) v=+v; setPath(b.dataset.set,v); render(); return; }
+  if(b.dataset.group){ const W=S.settings.wildlife; if(b.dataset.group==='all') W.groups=[]; else { const g=new Set(W.groups); g.has(b.dataset.group)?g.delete(b.dataset.group):g.add(b.dataset.group); W.groups=[...g]; } keepDraft(); render(); return; }
+  if(b.dataset.place){ const p=JSON.parse(b.dataset.place); S.placeResults='';
+    if(S.placeFor==='location'){ Object.assign(S.settings.location,{name:p.n,lat:p.la,lon:p.lo}); keepDraft(); loadForecast(); return; }
+    Object.assign(S.settings.wildlife,{place:p.n,lat:p.la,lon:p.lo}); keepDraft(); render(); return; }
+  if(b.id==='resetLoc'){ Object.assign(S.settings.location,ALCONBURY); keepDraft(); loadForecast(); return; }
+  if(b.id==='wildHere'){
+    if(!navigator.geolocation){ toast('This phone can’t share its location with the app.',true); return; }
+    navigator.geolocation.getCurrentPosition(pos=>{ const W=S.settings.wildlife; W.lat=+pos.coords.latitude.toFixed(4); W.lon=+pos.coords.longitude.toFixed(4);
+      const n=prompt('What should the frame call this place?','the yard'); W.place=(n||'here').trim().slice(0,28)||'here'; keepDraft(); render(); },
+      err=>toast(`Couldn’t get your location (${esc(err.message)}).`,true),{enableHighAccuracy:false,timeout:15000});
+    return; }
+  if(b.id==='retryWeather'){ loadForecast(); return; }
+  if(b.id==='sendBtn'){ save(false); return; }
+  if(b.id==='cfLoad'){ try{ await pull(); toast('Loaded the latest settings.'); }catch(err){ toast(esc(err.message),true); } return; }
+  if(b.id==='cfSave'){ save(true); return; }
+  if(b.id==='showTour'){ openTour(); return; }
+  if(b.id==='tourSwitch'){ setTourPending(!tourPending()); render(); return; }
+  if(b.dataset.who){ S.conn.who=b.dataset.who; store.set('yardmate-connection',S.conn); render(); return; }
+  if(b.dataset.linkwho){ S.linkWho=b.dataset.linkwho; render(); return; }
+  if(b.id==='connectBtn'){
+    const owner=document.getElementById('ghOwner').value.trim(), repo=document.getElementById('ghRepo').value.trim(), token=document.getElementById('ghToken').value.trim();
+    if(!owner||!repo){ S.status='Enter the GitHub account name and repository.'; render(); return; }
+    if(!token){ S.status='Enter the access token.'; render(); return; }
+    connectWith(owner,repo,token); return; }
+  if(b.id==='disconnectBtn'){ S.conn.token=''; store.set('yardmate-connection',S.conn); S.status='Disconnected. The token has been removed from this phone.'; render(); return; }
+  if(b.id==='makeLinkBtn'){
+    const token=document.getElementById('linkToken').value.trim();
+    if(!connected()){ S.status='Connect this phone first, so the link knows which repository to use.'; render(); return; }
+    if(!token){ S.status='Enter the token you made for them.'; render(); return; }
+    const url=`${location.origin}${location.pathname}#setup=${b64encodeText(JSON.stringify({owner:S.conn.owner,repo:S.conn.repo,token,who:S.linkWho}))}`;
+    try{
+      if(navigator.share){ await navigator.share({title:'YardMate setup',text:`Tap to set up YardMate for ${S.linkWho}:`,url}); S.status='Setup link shared. Delete the message once it’s been used.'; }
+      else { await navigator.clipboard.writeText(url); S.status='Setup link copied. Send it privately and delete it once it’s been used.'; }
+    }catch(err){ if(err&&err.name!=='AbortError') S.status='Couldn’t share the link: '+err.message; }
+    render(); return; }
+  if(b.id==='exportBtn'){
+    const blob=new Blob([JSON.stringify(S.settings,null,2)],{type:'application/json'}), a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download='yardmate-settings.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); return; }
 });
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='addForm'){
+    const i=document.getElementById('addText'), t=i.value.trim(); if(!t){ i.focus(); return; }
+    const due=document.getElementById('addDue');
+    if(S.listTab==='shopping') S.settings.shopping.push({id:'s'+Date.now(),text:t.slice(0,40),done:false});
+    else S.settings.reminders.push({id:'r'+Date.now(),text:t.slice(0,60),due:due?due.value:'',done:false});
+    keepDraft(); render(); document.getElementById('addText').focus(); return; }
+  if(e.target.dataset.placefor){ const q=document.getElementById('placeQ').value.trim(); if(q) findPlace(e.target.dataset.placefor,q); }
+});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset.range){
+    const p=el.dataset.range, v=+el.value; setPath(p,v);
+    const R=S.settings.ride, sync=q=>{ const x=document.getElementById('r-'+q); if(x){ x.value=getPath(q); document.getElementById('o-'+q).textContent=fmtUnit(getPath(q),x.dataset.unit); } };
+    if(p==='ride.rainGood'&&R.rainPoor<v+5){ R.rainPoor=v+5; sync('ride.rainPoor'); }
+    if(p==='ride.rainPoor'&&R.rainGood>v-5){ R.rainGood=v-5; sync('ride.rainGood'); }
+    if(p==='ride.gustGood'&&R.gustPoor<v+2){ R.gustPoor=v+2; sync('ride.gustPoor'); }
+    if(p==='ride.gustPoor'&&R.gustGood>v-2){ R.gustGood=v-2; sync('ride.gustGood'); }
+    keepDraft();
+    document.getElementById('o-'+p).textContent=fmtUnit(v,el.dataset.unit);
+    const bd=document.getElementById('bands'); if(bd) bd.innerHTML=bands();
+    renderSend(); return; }
+  if(el.dataset.text){ setPath(el.dataset.text,el.value); renderSend(); }
+});
+document.addEventListener('change',async e=>{
+  const el=e.target;
+  if(el.dataset.hphoto!==undefined){
+    const f=el.files[0]; if(!f) return; const i=+el.dataset.hphoto;
+    try{ const h=S.settings.horses[i]; h.photo=await cropTo(f,168,328,0.82); h.appPhoto=await cropTo(f,800,600,0.8); keepDraft(); openHorse(i); render(); }
+    catch(err){ toast(esc(err.message),true); }
+  }
+  if(el.id==='importFile'){
+    const f=el.files[0]; if(!f) return;
+    try{ const j=JSON.parse(await f.text()); if(!j.horses||!j.rugs||!j.ride) throw new Error('That file isn’t a YardMate settings file.');
+      S.settings=withDefaults(j); keepDraft(); S.status='Settings loaded from the file. Send them to keep them.'; }
+    catch(err){ S.status=err.message||'That file couldn’t be read.'; }
+    render();
+  }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&S.sheet!=null) closeSheet(); });
 
 /* ---------- Start ---------- */
 render();
 loadForecast();
-consumeSetupLink().then(used=>{ if(!used&&connected()) pull().catch(e=>flash(`<b>Couldn’t load from GitHub.</b> ${esc(e.message)} Showing the settings last saved on this phone.`)); });
+consumeSetupLink().then(used=>{ if(!used&&connected()) pull().catch(err=>toast(`Couldn’t load from GitHub. ${esc(err.message)} Showing the settings last saved on this phone.`,true)); });
+if(tourPending()) openTour();
 </script>
 </body>
 </html>

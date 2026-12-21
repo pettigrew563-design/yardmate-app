@@ -1,12 +1,20 @@
 {
-  "name": "Yard Mate settings",
+  "name": "YardMate",
   "short_name": "Yard Mate",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#eef0ec",
-  "theme_color": "#1f2321",
+  "background_color": "#F2F2F7",
+  "theme_color": "#3D5A8C",
   "icons": [
-    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
